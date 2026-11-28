@@ -1,7 +1,7 @@
 {
 	"id": "codeblock-customizer",
 	"name": "Codeblock Customizer",
-	"version": "1.4.7",
+	"version": "1.5.0",
 	"minAppVersion": "1.4.4",
 	"description": "Customize your code blocks and inline code in both editing and reading modes.",
 	"author": "mugiwara",
