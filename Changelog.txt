@@ -1,3 +1,45 @@
+- 1.5.0 (2026.11.29)
+  - New
+    - `expand` parameter: Expands code blocks to the full width when readable line length is enabled (#161)
+    - Text styling for highlighted lines and inline code: text color, bold, italic, underline, strikethrough and font family. Highlighted text can also be set to subscript (#162)
+    - Line and text highlight in inline code, e.g. `{python hl} code`, `{info} code`, `{js hlt:word} code` or `{js infot:word} code` (#162)
+    - Added option to disable syntax highlighting in editing mode (#164)
+    - Added support for HTML code blocks (`<pre><code class="language-xxx">`) and inline code (`<code>`). Parameters can be set in the `data-cbc` attribute (#167)
+    - Syntax themes are applied to inline code as well (#168)
+    - Complete SVG files can be used for custom SVGs. Removing the `<svg>` tag is not necessary anymore (#175)
+    - Added option to specify "Additional Execute Code languages" for forks of Execute Code that support more languages (#181)
+
+  - Modified
+    - Parameter values can contain the other type of quote (e.g. title:"It's mine") and multiple quoted values can be given for a parameter (e.g.: hlt:"const &","return;") (#162)
+    - Text highlight: dashes can be highlighted (`hlt:"-"`), numbers and ranges can be highlighted as text with a backslash (`hlt:\5`, `hlt:\1-3`) (#165)
+    - Terminal prompts simulate commands more realistically: `su -` / `su -l` go to the home folder, `su -c` does not switch user, `exit` returns to the previous folder, `cd` works with chained commands (e.g.: `cd app && npm i`), escaped spaces (`cd My\ Docs`), `cd /d` and drive changes on Windows, `git checkout -b` / `git switch -c`, msf `back`
+    - Custom and on-the-fly prompts switch `$` to `#` for root
+    - Required minimum Obsidian version increased to 1.4.4 from 0.15.0
+
+  - BugFix
+    - Copying inline code with a modifier key copied only a backtick (#163)
+    - Inconsistent syntax highlighting between editing and reading mode (#169)
+    - Page did not scroll when the mouse was over a code block in reading mode (PR #184 fixes #177)
+    - Folding issues when multiple folding options were enabled (saved fold state was ignored for blocks that auto semi-fold) (#179)
+    - `Unwrap code` setting only affected reading mode. Now it affects editing mode as well (PR #182, #186)
+    - Copying inline code that starts with whitespace (#185)
+    - Custom prompt names were case sensitive (#188)
+    - Per-line scrollbars of unwrapped code blocks were visible in editing mode on MacOS (PR #189)
+    - Nested admonitions (#190)
+    - Several fold state bugs: fold commands, code blocks in the same section sharing their fold state, a deleted block passing its fold state to the next one, saved fold states lost after renaming or deleting a file
+    - Reading view now re-renders after changing the separator and semi-fold settings
+    - Reading view fixes: PDF export of embedded headings, `hide` + `ln` with semi-fold, grouped code blocks
+    - Grouped code blocks: saving the selected tab, group names with special characters
+    - Edge cases during renaming links
+    - Execute Code output HTML was not escaped, observers piled up
+    - Color picker bugs (updated to Pickr 1.10.2), colors written as rgb(r g b / a) or hsl(h s l / a) showed black in the picker
+    - Annotations and PrismJS styling stayed visible in source mode
+    - Custom prompts crashed after a restart, prompts with spaces in their names didn't get colors, copying in editing mode with prompts, edited msf prompt and the {module} placeholder, edited default git branch was ignored
+    - PDF export incorrectly used some light/dark colors, missing highlight color on Obsidian 1.14+
+    - Resetting a color saved an empty or fixed value instead of the default
+    - Deleted colors came back after restarting Obsidian
+    - "Update theme" on a built-in theme removed all prompt colors until restart
+
 - 1.4.7 (2026.04.18)
   - Modified:
     - Newly inserted code blocks will not automatically fold anymore, when inverse-fold is enabled. (#159)

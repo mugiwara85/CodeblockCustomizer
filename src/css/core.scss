@@ -29,6 +29,7 @@ body.codeblock-customizer {
 
 /* HTML code blocks rendered by Obsidian in live preview */
 .markdown-source-view.mod-cm6 .cm-embed-block.codeblock-customizer-html-embed {
+  /* stylelint-disable-next-line plugin/use-defensive-css -- cancels Obsidian's hover shadow wherever Obsidian applies it. This way it isn't limited to @media (hover: hover) */
   &:hover {
     box-shadow: none !important;
   }

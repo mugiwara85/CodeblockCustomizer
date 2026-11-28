@@ -17,25 +17,26 @@ The plugin lets you customize the code blocks in the following way:
 - Fold code blocks by clicking the header, with options for default fold states and persistence. 
 - Display language names and icons in the header. 
 - Add line numbers with optional starting offsets. 
-- Create semi-interactive terminal prompts with `prompt:`. 
+- Create semi-interactive terminal prompts with `prompt:` or use `parse` to parse command output. 
 - Group consecutive code blocks into a single tabbed interface. 
 - Transform code comments into styled annotations. 
 - Apply syntax highlighting to inline code. 
 - Hide fence lines in editor mode for a cleaner look. 
-- **NEW:** Added option to use PrismJS for syntax highlighting in editor mode => Same syntax highlight in editor and reading mode and more languages get syntax highlighted  
-- **NEW:** Search option in the settings page to find faster a specific setting 
-- **NEW:** Wrap/Unwrap button in editor mode 
-- **NEW:** Execute Code Plugin compatibility 
-- **NEW:** Modifier keys for buttons and inline code 
-- **NEW:** New Themes (Dracula, Gruvbox, Nord, Tokyo Night) 
-- **NEW:** New `parse` parameter to parse raw CLI output for promtps 
-- **NEW:** New `hide` parameter to hide lines or ranges 
-- **NEW:** New option to define "line number jumps" 
-- **NEW:** New "Copy as image" button to create snapshots of code blocks 
-- **NEW:** New blur effect for semi-fold
-- **NEW:** Syntax Themes. Using this you can define each color for syntax highlighting tokens. Read more below.
-- **NEW:** Added customizable frontmatter syntax coloring in editing mode
-- **NEW:** Added option to define PrismJS syntax highlighting rules for custom languages
+- Use PrismJS syntax highlighting in editor mode => Same syntax highlight in editor and reading mode and more languages get syntax highlighted  
+- Wrap/Unwrap button in editor mode 
+- Execute Code Plugin compatibility 
+- Modifier keys for buttons and inline code 
+- `hide` parameter to hide lines or ranges 
+- Use "line number jumps" (e.g. line number jumps at line 5 to 50)
+- "Copy as image" button to create snapshots of code blocks 
+- Use blur effect for semi-fold
+- Use syntax Themes. Using this you can define each color for syntax highlighting tokens. Read more below.
+- Customizable frontmatter syntax coloring in editing mode
+- Define PrismJS syntax highlighting rules for custom languages
+- **NEW:** Use `expand` parameter to fully expand a code block when `Readable line length` is enabled
+- **NEW:** Support for HTML code blocks
+- **NEW:** Text styling (text color, bold, italic, font family, underline, strikethrough, subscript) options for highlight parameters and inline code
+- **NEW:** Text highlight in inline code
 - and much more...
 
 For a more detailed list of changes, check the [Changelog](./Changelog.txt). 
@@ -56,6 +57,7 @@ For a more detailed list of changes, check the [Changelog](./Changelog.txt).
 - [Grouped Code Blocks](#grouped-code-blocks) 
 - [Terminal Prompts](#terminal-prompts) 
 - [Annotations](#annotations) 
+- [HTML code blocks](#html-code-blocks) 
 - [Hide Fence Lines](#hide-fence-lines) 
 - [Hiding Lines](#hiding-lines)
 - [Inline Code](#inline-code) 
@@ -69,7 +71,7 @@ For a more detailed list of changes, check the [Changelog](./Changelog.txt).
 - [Selection Matching](#selection-matching) 
 - [Plugin Compatibility](#plugin-compatibility)
 - [How to Install the Plugin](#how-to-install-the-plugin) 
-- [Contributing & Support](#contributing-support) 
+- [Contributing & Support](#contributing--support) 
 
 ---
 
@@ -85,6 +87,7 @@ All parameters can be defined using `:` or `=`.
 | fold     |                       | Defines that the code block is in folded state when the document is opened.                                                                                                                                                                                  |
 | unfold   |                       | Defined that the code block is in unfolded state when the document is opened and the `Inverse fold behavior` option is enabled, otherwise ignored.                                                                                                           |
 | exclude  |                       | Exclude the code block from the plugin.                                                                                                                                                                                                                      |
+| expand   |                       | Expand the code block to full width when the `Readable line length` option is enabled in Obsidian.                                                                                                                                                                                                                      |
 | hl       | Multiple              | **Everything that applies to the `hl` parameter also applies to alternative highlight colors!**<br>Multiple values can be combined with a `,` (e.g: `hl:test,3,5-6,9\|abc,test1,test2,10-15\|test3`)<br>Highlights specified **lines** on different formats: |
 |          | hl:{number}           | `hl:5` - Highlights line 5.                                                                                                                                                                                                                                  |
 |          | hl:{range}            | `hl:5-7` - Highlights lines from 5 to 7.                                                                                                                                                                                                                     |
@@ -127,15 +130,11 @@ All parameters can be defined using `:` or `=`.
 
 ## PrismJS Syntax Highlighting
 
-This is an **experimental** setting, but it is worth talking about this. 
-
 Small background information:
 The syntax highlighting wasn't the same in editing and reading mode, because Obsidian uses two different engines. The one used in editor mode is `CodeMirror 6`, and the other for reading mode is `PrismJS`. The problem with this is, that `CodeMirror` supports less languages then `PrismJS`, and even if it supports the same language it will probably still differ, because it works different.
 
-So what does this setting do? It forces the editor to use `PrismJS` in editor mode. This results, that when this setting is enabled, the syntax highlighting is the **same** in editing and reading modes!
+There is a setting called `Use PrismJS syntax highlighting in editor mode` under the `Appearance & Styling` settings tab. So what does this setting do? It forces the editor to use `PrismJS` in editor mode. This results, that when this setting is enabled, the syntax highlighting is the **same** in editing and reading modes!
 But that's not all! This setting also has a positive side effect. `CodeMirror` does support a lot of languages, but nearly not as many as `PrismJS`. When this setting is enabled, that also means that languages which `CodeMirror` does not support (e.g. `graphql` or `makefile` or `hlsl`) also get syntax highlighting, because `PrismJS` does support it.  
-
-Even though this setting is not as thoroughly tested as others, I wanted to release it earlier. Should you encounter some errors or bugs, just open an issue.  
 
 Example code block in editor mode with the setting disabled:
 
@@ -191,7 +190,7 @@ Example:
 ` ```cpp title:test.py`  
 ` ```cpp file:"long filename.cpp"`  
 
-![Pasted_image_20230125230351.png](attachments/Pasted_image_20230125230351.png)
+![CodeBlockWithHeader](attachments/CodeBlockWithHeader.png)
 
 If you want to display text which contains a `"` or `'` you'll have to escape it with a backslash. For example: `file:"Hello \" World!"`
 
@@ -207,13 +206,13 @@ If the header is displayed, folding works as well. If `Always display codeblock 
 Example:
 - Header with fold only
 
-![Pasted_image_20230125233958.png](attachments/Pasted_image_20230125233958.png)
+![HeaderWithFoldOnly](attachments/HeaderWithFoldOnly.png)
 - Header with code block language only
 
-![Pasted_image_20230125231233.png](attachments/Pasted_image_20230125231233.png)
+![HeaderWithCodeBlockLangOnly](attachments/HeaderWithCodeBlockLangOnly.png)
 - Header with code block language and filename/title as well
 
-![Pasted_image_20230125231356.png](attachments/Pasted_image_20230125231356.png)
+![HeaderWithLangFileName](attachments/HeaderWithLangFileName.png)
 
 ### Icons
 
@@ -221,7 +220,7 @@ There are currently around 170 icons available for different languages. You can 
 
 - Header with code block language, filename/title and icon as well
 
-![Pasted_image_20230314212111.png](attachments/Pasted_image_20230314212111.png)
+![HeaderWithLangFileNameIcon](attachments/HeaderWithLangFileNameIcon.png)
 
 ## Line Numbers
 
@@ -229,7 +228,7 @@ To enable line numbers go to the plugin settings and enable the `Enable line num
 
 Example:
 
-![Pasted_image_20230314211657.png](attachments/Pasted_image_20230314211657.png)
+![LineNumbers](attachments/LineNumbers.png)
 
 ### ln Parameter
 
@@ -239,11 +238,11 @@ The `ln:` parameter can have 4 values: `true`, `false`, `number` and `{number}:{
 - If `ln` is set to a number, e.g. `ln:5`, then it sets the offset for the line numbers.
 - If `ln` is set to `{number}:{number}` (e.g. `ln:10:20`), then a line number jump will occur on lines 10. The line numbering changes from 10 to 20. An additional separator will be inserted to make it more clear that a jump happened.
 
-![Pasted_image_20230811140306.png](attachments/Pasted_image_20230811140306.png)
+![LNOffset](attachments/LNOffset.png)
 
 Simple Line number jump:
 
-![LineNumberJump.png](attachments/LineNumberJump.png)  
+![LineNumberJump](attachments/LineNumberJump.png)  
 
 ## Syntax Themes
 
@@ -260,7 +259,7 @@ Same code block with `Nord` syntax theme applied:
 You can set a syntax theme globally for all languages, or override it for specific languages. For example, use Dracula globally but apply Nord to Python code blocks only.
 
 > **Note:** 
-> This feature works only with `PrismJS` tokens. For the best result, enable `Use PrismJS for syntax highlighting in editor mode`. Without it, syntax themes only apply in reading mode, **not** in editing mode.
+> This feature works only with `PrismJS` tokens. For the best result, enable `Use PrismJS syntax highlighting in editor mode`. Without it, syntax themes only apply in reading mode, **not** in editing mode.
 
 ### How it works
 
@@ -279,7 +278,9 @@ To highlight lines specify `hl:` followed by line numbers in the first line of t
 Example:  
 ` ```cpp hl:1,3,4-6`
 
-![Pasted_image_20230125230046.png](attachments/Pasted_image_20230125230046.png)
+![LineHighlight](attachments/LineHighlight.png)
+
+It is also possible to define for the main and alternative highlight parameters text styles (text color, bold, italic, font family, underline, strikethrough and subscript(text highlight only)), or if the highlighting should use background color or text color or both. When the parameters are used the styles are applied to the lines/matched text. This applies to alternative highlight colors as well.
 
 ### Alternative Highlight
 
@@ -289,19 +290,19 @@ Example:
 You define three types of highlight colors (`info`, `warn`, `error`). After that set the colors. After that you can use it in the first line of code blocks:
 ` ```cpp info:2 warn:4-6 error:8`
 
-![Pasted_image_20230811133823.png](attachments/Pasted_image_20230811133823.png)
+![AlternativeHighlightColorSettings](attachments/AlternativeHighlightColorSettings.png)
 
 Example code block with multiple highlight colors:
 
-![Pasted_image_20230314211417.png](attachments/Pasted_image_20230314211417.png)
+![AlternativeHighlight](attachments/AlternativeHighlight.png)
 
 ### Text Highlight
 
 It is possible now to highlight text instead of lines. To use this feature use the `hlt` parameter. 
-* If after the `hlt:` parameter a string is defined, then the string is highlighted in every line it is present in the code block. Example: `hl:extension`
-* If after the `hlt:` parameter a number is defined, then all words in the specified lines are highlighted . Example: `hl:5`
-* If after the `hlt:` parameter a number is defined, followed by a pipe `|`, followed by a string, then the word is highlighted only in this line if it is present. Example: `hl:9|print`
-* If after the `hlt:` parameter a range is defined, followed by a pipe `|` character, followed by a string, then the word is highlighted only in these line ranges, if it present. Example: `hl:6-7|print`
+* If after the `hlt:` parameter a string is defined, then the string is highlighted in every line it is present in the code block. Example: `hlt:extension`
+* If after the `hlt:` parameter a number is defined, then all words in the specified lines are highlighted . Example: `hlt:5`
+* If after the `hlt:` parameter a number is defined, followed by a pipe `|`, followed by a string, then the word is highlighted only in this line if it is present. Example: `hlt:9|print`
+* If after the `hlt:` parameter a range is defined, followed by a pipe `|` character, followed by a string, then the word is highlighted only in these line ranges, if it present. Example: `hlt:6-7|print`
 * If after the `hlt:` parameter a string, followed by a `:`, followed by a string is defined, then the string will be highlighted which starts with the string before the `:`, and ends with the string after `:` e.g.: `hlt:<startString>:<endString>`. Example: 
     * `hlt:abc:` -> startString is defined, but endString is not defined. This will highlight the text starting with `startString` until the end of the line
     * `hlt::xyz` -> startString is not defined, but endString is defined. This will highlight the text starting from the beginning of the line until `endString` 
@@ -320,11 +321,11 @@ All the above options can be prepended with an optional number or range and a `|
 
 An example code block with text highlight, using three different colors is shown below:  
 
-![Pasted_image_20240227234145.png](attachments/Pasted_image_20240227234145.png)
+![TextHighlight](attachments/TextHighlight.png)
 
 An example code block with text highlight, using from and to markers:  
 
-![Pasted_image_20240923203830.png](attachments/Pasted_image_20240923203830.png)
+![TextHighlightFromTo](attachments/TextHighlightFromTo.png)
 
 An example code block with text and occurence highlight is shown below:  
 
@@ -354,11 +355,11 @@ First, you have to add a language. Then you can select which color you want to s
 
 An example is shown below, where the background color has been defined for "Python", "JavaScript" and "C++" languages.
 
-![Pasted_image_20240228002357.png](attachments/Pasted_image_20240228002357.png)
+![LanguageSpecificColoring](attachments/LanguageSpecificColoring.png)
 
 Example code blocks with border colors set:  
 
-![Pasted_image_20230811134737.png](attachments/Pasted_image_20230811134737.png)  
+![BorderColors](attachments/BorderColors.png)  
 
 **Don't forget to set `Codeblock border styling position`, otherwise border colors will not be displayed!**
 
@@ -372,12 +373,12 @@ To specify an initial fold state when the document is opened, specify `fold` in 
 Example:  
 ` ```cpp fold`
 
-![Pasted_image_20230125230928.png](attachments/Pasted_image_20230125230928.png)
+![FoldedBlock](attachments/FoldedBlock.png)
 
 ### Semi-Fold
 
 You can enable semi-folding in settings tab: 
-![Pasted_image_20230831132418.png](attachments/Pasted_image_20230831132418.png)
+![SemiFoldSettings](attachments/SemiFoldSettings.png)
 
 After enabling it, you have to select the count of the visible lines (default is 5). Optionally you can also enable an additional uncollapse button, which will be displayed in the last line.
 Semi-fold works just like the normal fold with the following differences:
@@ -391,13 +392,13 @@ Example: You set the count of visible lines to 5, and you have a code block with
 >In editing mode the opening and closing lines (with the three backticks) do not count!
 
 Example semi-folded code block (light theme):  
-![Pasted_image_20230831134504.png](attachments/Pasted_image_20230831134504.png)
+![SemiFoldLight](attachments/SemiFoldLight.png)
 
 Example semi-folded code block (dark theme):  
-![Pasted_image_20230831134431.png](attachments/Pasted_image_20230831134431.png)
+![SemiFoldDark](attachments/SemiFoldDark.png)
 
 Example semi-folded code block with additional uncollapse button:  
-![Pasted_image_20230831134601.png](attachments/Pasted_image_20230831134601.png)
+![SemiFoldUncollapse](attachments/SemiFoldUncollapse.png)
 
 
 ### Inverse Fold Behavior
@@ -438,20 +439,20 @@ There are 3 type of prompts:
 
 By default, the plugin comes with the following prompts:
 
-| PromptID | Description |
-| ---- | ----------- |
-| bash | Bash prompt            |
-| bashalt     | Alternative bash prompt             |
-| cmd | Windows CMD Prompt |
-| cstrike  | Cobalt Strike Prompt |
-| docker | Docker prompt  |
-| fish  | Fish Prompt  |
-| kali  | Kali Linux Prompt  |
-| msf | Metasploit prompt  |
-| postgres  | Postgres Prompt  |
-| ps | PowerShell prompt  |
-| zsh | ZSH prompt |
-| zshgit  | ZSH+Git prompt  |
+| PromptID | Description             |
+| -------- | ----------------------- |
+| bash     | Bash prompt             |
+| bashalt  | Alternative bash prompt |
+| cmd      | Windows CMD Prompt      |
+| cstrike  | Cobalt Strike Prompt    |
+| docker   | Docker prompt           |
+| fish     | Fish Prompt             |
+| kali     | Kali Linux Prompt       |
+| msf      | Metasploit prompt       |
+| postgres | Postgres Prompt         |
+| ps       | PowerShell prompt       |
+| zsh      | ZSH prompt              |
+| zshgit   | ZSH+Git prompt          |
 
 You can use them simply defining `prompt:<promptID>` on the first line of code blocks e.g.: `prompt:kali`. You can change the default values globally in the settings page, or code block specific in using the  `user`, `host`, `path`, `db`, `branch` and `module` parameters.
 
@@ -474,33 +475,43 @@ You can also create prompts dynamically in a code block e.g.: `prompt:test` woul
 
 > [!important]
 > Limitation
-> The colors can **NOT** be set for On-Thy-Fly prompts!
+> The colors can **NOT** be set for On-The-Fly prompts!
 
 ### Supported commands
 
 The following commands are supported:
 
-| Command                 | Description                                                      |
-| ----------------------- | ---------------------------------------------------------------- |
-| `cd`                    | Go to home (`~`)                                                 |
-| `cd ~`                  | Also goes to home                                                |
-| `cd folder`             | Go into a folder                                                 |
-| `cd ..`                 | Go one level up                                                  |
-| `cd ../..`              | Go two levels up                                                 |
-| `cd -`                  | Go back to previous dir                                          |
-| `cd "some dir"`         | Quoted folder name                                               |
-| `cd..`                  | Common typo for `cd ..`                                          |
-| `cd ~/folder`           | Inside home dir                                                  |
-| `cd /absolute`          | Full path                                                        |
-| `pwd`                   | Shows current working directory                                  |
-| `su`                    | Switch to root user                                              |
-| `su <user>`             | Switch to specific user                                          |
-| `whoami`                | Shows the current user                                           |
-| `\c`                    | Change database in postgress                                     |
-| `exit`                  | Switch back to the previous user after using `su` or `su <user>` |
-| `git checkout <branch>` | Change branch                                                    |
-| `git switch <branch>`   | Change branch                                                    |
-| `use`                   | Change the Metasploit module                                     |
+| Command                    | Description                                                      |
+| -------------------------- | ---------------------------------------------------------------- |
+| `cd`                       | Go to home (`~`)                                                 |
+| `cd ~`                     | Also goes to home                                                |
+| `cd folder`                | Go into a folder                                                 |
+| `cd ..`                    | Go one level up                                                  |
+| `cd ../..`                 | Go two levels up                                                 |
+| `cd -`                     | Go back to previous dir                                          |
+| `cd "some dir"`            | Quoted folder name                                               |
+| `cd..`                     | Common typo for `cd ..`                                          |
+| `cd ~/folder`              | Inside home dir                                                  |
+| `cd /absolute`             | Full path                                                        |
+| `cd dir && <cmd>`          | Change working directory to `dir` and "execute" command          |
+| `cd My\ Docs`              | Paths containing spaces are supported                            |
+| `cd /d <Path>`             | Change current drive in addition to changing current directory   |
+| `pwd`                      | Shows current working directory                                  |
+| `su`                       | Switch to root user                                              |
+| `su -`                     | Switch to root user and go to his home directory                 |
+| `su - <user>`              | Switch to `<user>` and go to their home directory                |
+| `su -l`                    | Switch to root user and go to his home directory                 |
+| `su -c`                    | Don't switch to root user. Execute single command as root        |
+| `su <user>`                | Switch to specific user                                          |
+| `whoami`                   | Shows the current user                                           |
+| `\c`                       | Change database in postgres                                      |
+| `exit`                     | Switch back to the previous user after using `su` or `su <user>` |
+| `git checkout <branch>`    | Change branch                                                    |
+| `git checkout -b <branch>` | Change branch                                                    |
+| `git switch <branch>`      | Change branch                                                    |
+| `git switch -c <branch>`   | Change branch                                                    |
+| `use`                      | Change the Metasploit module                                     |
+| `back`                     | Clears the Metasploit module                                     |
 
 **Example:**  
 
@@ -525,6 +536,27 @@ You can also define an optional title using the `[!<type>|<title>]` syntax.
 
 ![Annotations.gif](attachments/Annotations.gif)
 
+## HTML Code Blocks
+
+Obsidian supports the use of raw HTML blocks. These blocks do not need to be inserted into fenced blocks. The plugin now also supports such code blocks. To enable/disable the support for HTML code blocks toggle the `Enable HTML code blocks` toggle under the `General` settings tab. 
+An example raw HTML block that could be simply inserted into Obsidian:
+```html
+<pre><code class="language-python">
+a = 0
+print(a)
+</code></pre>
+```
+
+This also works with inline code: `<code>this is an inline codeblock</code>`
+
+To specify a language for syntax highlighting the `class` parameter can be used in the `code` element with the `language-` prefix (e.g. `<code class=language-python>this is an inline codeblock</code>`). 
+All the existing parameters can be passed using the `data-cbc` parameter (e.g. `data-cbc="hl:1,3,5-9"`).
+
+> [!important]
+> - HTML code block must have a `<pre>` element which contains a `<code>` element
+> - If you want to use `"` for passing values to the `data-cbc` parameter, then specify the parameters for `data-cbc` in apostrophes `'` e.g.: `data-cbc='hlt:"Hello, World!"'`
+> - The `group` parameter is not supported for HTML code blocks
+
 ## Hide Fence Lines
 
 You can enable the option `Hide Fence Lines` under the `👆 Behavior & Interaction` settings tab. After enabling the opening and closing fence lines will be hidden by default. They will only reappear when the cursor is moved into the code block.
@@ -541,11 +573,14 @@ Using the `hide` parameter it is possible to hide lines and/or ranges. The speci
 
 If you want to style inline code, you have to enable it first. After that you can set the background color and the text color for inline code.
 
-![Pasted_image_20250815000153.png](attachments/Pasted_image_20250815000153.png)
+![InlineCodeSettings](attachments/InlineCodeSettings.png)
 
 If you want to use syntax highlighted inline code then enable the appropriate option from the above settings. After enabling you can simply do ` {cpp} printf("\nHello World!") `. This will then be rendered as shown below:
 
-![Pasted_image_20250815000516.png](attachments/Pasted_image_20250815000516.png)
+![SyntaxHighlightedInlineCode](attachments/SyntaxHighlightedInlineCode.png)
+
+Inline code also supports line and text highlighting. Since inline code is one line only defining the `hl` or any alternative highlight colors name without any line number is enough e.g.: `{cpp hl} printf("\nHello World!")`.
+For text highlighting it is possible to use the parameters as usual e.g.: `{cpp hlt:hello} printf("\nHello World!")`
 
 ## Commands
 
@@ -558,19 +593,19 @@ There are five commands available in the command palette. You can:
 
 If you collapsed/uncollapsed all code blocks there is no need to restore them to their original state. When you switch documents they are automatically restored to their original state.
 
-![Pasted_image_20250814225616.png](attachments/Pasted_image_20250814225616.png)
+![Commands](attachments/Commands.png)
 
 ## Print to PDF
 
-By default, the light colors are used for printing, but if you want to force the dark colors, you can enable the  toggle.
+By default, the light colors are used for printing, but if you want to force the dark colors, you can enable the toggle `Force current color mode use`.
 
-![Pasted image 20250815000642.png](attachments/Pasted_image_20250815000642.png)
+![PrintToPDFSettings](attachments/PrintToPDFSettings.png)
 
 ## Indented Code Blocks
 
 Code blocks in **lists**, are now indented properly as shown below. Simply, mark the text in the code block, and press TAB. This will shift the code block right, by adding margin to the left side. Pressing TAB multiple times, indents the code block more. If you want to undo it, just select the text again, and press SHIFT+TAB.
 
-![Pasted_image_20230925220351.png](attachments/Pasted_image_20230925220351.png)
+![IndentedCodeBlocks](attachments/IndentedCodeBlocks.png)
 
 ## Links
 
@@ -583,11 +618,11 @@ By default the links, which point to another document in your vault, are not upd
 
 Sample code block with links, but with the option `Enable links usage` disabled:
 
-![Pasted_image_20240228005151.png](attachments/Pasted_image_20240228005151.png)
+![BlockWithLinksNotRendered](attachments/BlockWithLinksNotRendered.png)
 
 Same code block with the `Enable links usage` option enabled:
 
-![Pasted_image_20240228005240.png](attachments/Pasted_image_20240228005240.png)
+![BlockWithLinksRendered](attachments/BlockWithLinksRendered.png)
 
 ## Custom SVGs and Syntax Highlight Assignment
 
@@ -619,11 +654,11 @@ Explanation:
 
 An example using the above shown JSON file, where `tcl` syntax highlighting is applied to `language1` code blocks, using the custom SVG file, and the custom display name:
 
-![Pasted_image_20240613160326.png](attachments/Pasted_image_20240613160326.png)
+![CustomSVGAndSyntaxHighlight](attachments/CustomSVGAndSyntaxHighlight.png)
 
 ## Syntax Highlighting for Custom Languages
 
-`PrismJS` provides syntax highlighting for a lot of languages, but there are still some, which it doesn't support. This feature lets you define your own syntax highlighting rules for those unsupported languages by creating a JSON configuration file. If `Use PrismJS for syntax highlighting in editor mode` is enabled (see [PrismJS Syntax Highlighting](#prismjs-syntax-highlighting)), the rules apply in both editor and reading mode. If it is not enabled, the rules will only apply in reading mode.
+`PrismJS` provides syntax highlighting for a lot of languages, but there are still some, which it doesn't support. This feature lets you define your own syntax highlighting rules for those unsupported languages by creating a JSON configuration file. If `Use PrismJS syntax highlighting in editor mode` is enabled (see [PrismJS Syntax Highlighting](#prismjs-syntax-highlighting)), the rules apply in both editor and reading mode. If it is not enabled, the rules will only apply in reading mode.
 
 To get started, create a `customPrismLanguages.json` file in your `<VaultFolder>\.obsidian\plugins\codeblock-customizer\` folder. In this file you can define the RegExes used by `PrismJS` to provide syntax highlighting for those languages. You will need to define RegExes for the [tokens](https://prismjs.com/tokens.html). There are a few examples on the official `PrismJS` [website](https://prismjs.com/extending.html).
 
@@ -671,17 +706,17 @@ A sample `customPrismLanguages.json` which provides syntax highlighting for the 
 ```
 
 `ma3` language without custom syntax highlight definition:  
-![Ma3WithoutCustomPrismLanguageDefitions.png](attachments/Ma3WithoutCustomPrismLanguageDefitions.png)
+![Ma3WithoutCustomPrismLanguageDefitions](attachments/Ma3WithoutCustomPrismLanguageDefitions.png)
 
 `ma3` language with custom syntax highlight definition:  
-![Ma3WithCustomPrismLanguageDefitions.png](attachments/Ma3WithCustomPrismLanguageDefitions.png)
+![Ma3WithCustomPrismLanguageDefitions](attachments/Ma3WithCustomPrismLanguageDefitions.png)
 
 
 ## Bracket Highlight
 
 You can enable bracket highlighting for matching and also for non-matching brackets. If you click next to a bracket (`(,),{,},[,]`), then the bracket itself, and the corresponding opening/closing bracket will be highlighted. You can set individual background, and highlight colors for matching and non-matching brackets:
 
-![Pasted_image_20240613130848.png](attachments/Pasted_image_20240613130848.png)
+![BracketHighlightSettings](attachments/BracketHighlightSettings.png)
 
 Below is a simple example. Notice that that the matching and non-matching bracket are highlighted with different colors:
 
@@ -704,7 +739,7 @@ The Plugin is compatible with Admonition and Execute Code plugins. In the settin
 
 The plugin also works with Admonitions in editing mode and reading mode as well.  
 
-![Admonition.png](attachments/Admonition.png)
+![Admonition](attachments/Admonition.png)
 
 ### Execute Code
 
@@ -720,7 +755,7 @@ The plugin supports all languages that Execute Code supports by default. If you 
 - Simply install directly from Obsidian
 - or you can just copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/codeblock-customizer/`.
 
-## Contributing &Support
+## Contributing & Support
 
 Found a bug or have a feature request? Please open an issue on the [GitHub repository](https://github.com/mugiwara85/CodeblockCustomizer).
 

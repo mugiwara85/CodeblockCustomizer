@@ -75,6 +75,7 @@
   line-height: 1.5;
   opacity: 0;
   transform: scale(0.95);
+  /* stylelint-disable-next-line plugin/no-low-performance-animation-properties -- visibility flips to hidden only after the fade-out. This way the tooltip fades out and the hidden one can't catch the mouse */
   transition: opacity 150ms ease-in-out, transform 150ms ease-in-out, visibility 150ms;
   visibility: hidden;
 

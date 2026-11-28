@@ -1790,10 +1790,13 @@ export function getBlockLine(sectionLineStart: number, block: CodeBlockData): nu
 // the code is taken from the source, not from the rendered element (which might be already processed, e.g. when rerendering)
 export function getHtmlCodeBlockData(block: HtmlCodeBlock, getLine: (index: number) => string): CodeBlockData {
   const sourceLines: string[] = [];
+  
   for (let i = block.codeOpenLine; i <= block.codeCloseLine; i++) {
     sourceLines.push(getLine(i));
   }
+
   const codeLines = getHtmlCodeBlockCode(sourceLines).split('\n');
+
   return {
     firstLine: block.firstLine,
     contentLines: [block.firstLine, ...codeLines, '```'],

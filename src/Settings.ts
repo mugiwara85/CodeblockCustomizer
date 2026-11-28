@@ -310,7 +310,7 @@ const defaultThemeSettings: PluginSettings = {
     enableBracketHighlight: true,
     highlightNonMatchingBrackets: true,
     enableSelectionMatching: true,
-    usePrismHighlight: false,
+    usePrismHighlight: true,
     unwrapcode: false,
     hideFenceLines: false,
     lineNumberSeparatorStyle: LineNumberSeparatorStyle.Dashed,
