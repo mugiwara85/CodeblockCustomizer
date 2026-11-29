@@ -125,6 +125,7 @@ export class InlineCodeRenderer extends MarkdownRenderChild {
     const displayLanguage = language ? getDisplayLanguageName(language) : '';
 
     this.containerEl.innerHTML = '';
+    this.containerEl.classList.remove('has-inline-icon');
 
     if (settings.enableCopyOnClick) {
       this.clickHandler = this.createInlineCodeClickHandler(() => code);
@@ -135,6 +136,7 @@ export class InlineCodeRenderer extends MarkdownRenderChild {
       const iconSpan = this.createInlineCodeIcon(displayLanguage);
       if (iconSpan) {
         this.containerEl.appendChild(iconSpan);
+        this.containerEl.classList.add('has-inline-icon');
       }
     }
 

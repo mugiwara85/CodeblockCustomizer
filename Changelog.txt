@@ -1,3 +1,11 @@
+- 1.5.2 (2026.12.xx)
+  - Modified
+    - Removed all `:has()` from CSS to improve the Obsidian community review score
+
+  - BugFix
+    - Annotation types are not case sensitive anymore (NOTE vs note)
+    - In reading view, the buttons overlapped the "Plain text" language tag on code blocks without a language when "Always display codeblock language" or "Always display codeblock icon" was enabled
+
 - 1.5.1 (2026.11.29)
   - Modified
     - Generated styles are no longer added as a `<style>` element (required by the Obsidian community review). This should not change how anything looks

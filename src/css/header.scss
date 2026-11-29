@@ -111,9 +111,7 @@ body {
       border-top-left-radius: 0 !important;
     }
 
-    .codeblock-customizer-header-container-specific:not(:has(div > img.codeblock-customizer-icon)) .codeblock-customizer-header-language-tag,
-    .codeblock-customizer-header-group-container.hasLangBorderColor:not(:has(div > img.codeblock-customizer-icon)) .codeblock-customizer-header-group-tab:first-child,
-    .codeblock-customizer-header-container-specific:not(:has(div > img.codeblock-customizer-icon)) .codeblock-customizer-header-group-tab {
+    .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag {
       border-bottom-left-radius: 0 !important;
       border-top-left-radius: 0 !important;
     }
@@ -246,7 +244,7 @@ body {
   }
 
   // if the + button is there don't apply the margin-right
-  &-show-grouped-add-remove-buttons .codeblock-customizer-header-group-tab:has(+ .codeblock-customizer-tab-add) {
+  &-show-grouped-add-remove-buttons .codeblock-customizer-header-group-tab.is-before-tab-add {
     border-right-color: transparent;
     border-top-right-radius: var(--border-radius);
   }

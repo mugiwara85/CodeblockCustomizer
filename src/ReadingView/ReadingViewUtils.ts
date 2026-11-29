@@ -1301,6 +1301,7 @@ export function reassignFadeOutClasses(preElement: HTMLElement, settings: Plugin
       setIcon(collapseIcon, icons.collapsed);
     }
   }
+  updateEmbedFoldClass(preElement);
 
   // reassign fade-out classes
   const isNowSemiCollapsed = preElement.classList.contains('codeblock-customizer-codeblock-semi-collapsed');
@@ -1361,7 +1362,7 @@ function processLineAnnotation(tempDiv: HTMLElement, isPrinting: boolean, plugin
     let isRegularComment = false;
 
     if (explicitMatch && explicitMatch.groups) {
-      type = explicitMatch.groups.type;
+      type = explicitMatch.groups.type.toLowerCase();
       content = explicitMatch.groups.content.trim();
       title = explicitMatch.groups.title?.trim();
     } else if (plugin.settings.pluginSettings.annotations.convertAllComments) {
@@ -1560,6 +1561,7 @@ function handleClick(event: Event) {
   if (!collapseIconParent)
     return;
   collapseIconParent.classList.toggle("codeblock-customizer-lines-below-collapsed");
+  updateEmbedFoldClass(collapseIconParent);
 
   const clickedIndentLevel = parseInt(collapseIconParent.getAttribute('indentlevel') || "");
   const codeLines = Array.from(codeElement.querySelectorAll('[class^="codeblock-customizer-line"]'));
@@ -1674,13 +1676,65 @@ function handleUncollapseClick(event: Event) {
   header?.dispatchEvent(new Event(UNCOLLAPSE_EVENT));
 }// handleUncollapseClick
 
+export function setPreHeaderClasses(preElement: HTMLElement, header: HTMLElement | null) {
+  preElement.classList.remove('has-header-default', 'has-header-specific', 'has-header-lang', 'has-header-nocollapse');
+  if (!header) {
+    return;
+  }
+
+  const isSpecific = header.classList.contains('codeblock-customizer-header-container-specific');
+  preElement.classList.add(isSpecific ? 'has-header-specific' : 'has-header-default');
+
+  if (!isSpecific && header.querySelector('.codeblock-customizer-header-language-tag')) {
+    preElement.classList.add('has-header-lang');
+  }
+
+  if (header.classList.contains('noCollapseIcon')) {
+    preElement.classList.add('has-header-nocollapse');
+  }
+}// setPreHeaderClasses
+
 export function toggleFold(pre: HTMLElement, collapseIcon: HTMLElement | null, toggleClass: string, style: CollapseIconStyle = CollapseIconStyle.Chevrons) {
   const icons = getCollapseIcons(style);
   if (collapseIcon) {
     setIcon(collapseIcon, pre?.classList.contains(toggleClass) ? icons.uncollapsed : icons.collapsed);
   }
   pre?.classList.toggle(toggleClass);
+  updateEmbedFoldClass(pre);
 }// toggleFold
+
+export function updateBeforeOutputClass(preParent: HTMLElement | null) {
+  if (!preParent?.classList.contains('codeblock-customizer-pre-parent')) {
+    return;
+  }
+
+  const isOutput = (el: Element | null) => !!el?.classList.contains('codeblock-customizer-pre-parent') && !!el.querySelector(':scope > pre.is-output');
+  const isGrouped = (el: Element | null) => !!el?.querySelector(':scope > pre.displayedInGroup');
+  const setBeforeOutput = (el: Element | null, value: boolean) => {
+    let current = el;
+    while (current?.classList.contains('codeblock-customizer-pre-parent')) {
+      current.toggleClass('is-before-output', value);
+      const previous = current.previousElementSibling;
+      if (!isGrouped(current) || !isGrouped(previous)) {
+        break;
+      }
+      current = previous;
+    }
+  };
+
+  setBeforeOutput(preParent.previousElementSibling, isOutput(preParent));
+  setBeforeOutput(preParent, isOutput(preParent.nextElementSibling));
+}// updateBeforeOutputClass
+
+export function updateEmbedFoldClass(el: HTMLElement | null) {
+  const section = el?.closest<HTMLElement>('.markdown-embed .markdown-preview-view .markdown-preview-section');
+  if (!section) {
+    return;
+  }
+  
+  const hasFoldedBlock = !!section.querySelector('.codeblock-customizer-pre-parent') && !!section.querySelector('.codeblock-customizer-codeblock-collapsed, .codeblock-customizer-lines-below-collapsed');
+  section.toggleClass('has-folded-codeblock', hasFoldedBlock);
+}// updateEmbedFoldClass
 
 function extractCodeBlocks(lines: string[], options: ExtractionOptions = {}): CodeBlockData[] {
   if (!lines || !Array.isArray(lines)) {

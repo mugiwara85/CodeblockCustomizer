@@ -1,7 +1,7 @@
 import { debounce, Debouncer, MarkdownRenderChild, MarkdownView } from "obsidian";
 
 import { getLanguageIcon, createCodeblockIcon, createCodeblockLang, getLanguageSpecificColorClass, getDefaultParameters, getCurrentMode, createContainer, createFileName, createCodeblockCollapse, getBorderColorByLanguage, getPropertyFromLanguageSpecificColors, isSpecificHeader, isFoldDisabled, getDisplayLanguageName } from "../Utils";
-import { createButtons, toggleFold, reassignFadeOutClasses } from "./ReadingViewUtils";
+import { createButtons, toggleFold, reassignFadeOutClasses, setPreHeaderClasses, updateEmbedFoldClass, updateBeforeOutputClass } from "./ReadingViewUtils";
 import { DEFAULT_COLLAPSE_TEXT, fadeOutLineCount, UNCOLLAPSE_EVENT } from "../Const";
 import CodeBlockCustomizerPlugin from "../main";
 import { FoldingState } from "../EditorView/EditorEffects";
@@ -100,10 +100,12 @@ export class GroupedCodeBlockRenderChild extends MarkdownRenderChild {
       if (foldAsTab) {
         delete block.dataset.foldAsTab;
         block.classList.add(foldAsTab === 'semi' ? 'codeblock-customizer-codeblock-semi-collapsed' : 'codeblock-customizer-codeblock-collapsed', 'codeblock-customizer-codeblock-default-collapse');
+        updateEmbedFoldClass(block);
       }
     }
 
     this.hideGroupedCodeBlocks(group);
+    updateBeforeOutputClass(group[group.length - 1].parentElement);
 
     const parameters = this.getParametersFromElement(firstBlock);
     const sourcePath = firstBlock.getAttribute('sourcepath') || '';
@@ -301,6 +303,7 @@ export class GroupedCodeBlockRenderChild extends MarkdownRenderChild {
       if (existingHeader) {
         existingHeader.remove();
       }
+      setPreHeaderClasses(blockElement, null);
 
       const existingButtons = blockElement.querySelector('.codeblock-customizer-button-container');
       if (existingButtons && existingButtons.parentElement === blockElement) {

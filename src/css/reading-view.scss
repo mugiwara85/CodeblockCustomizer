@@ -39,9 +39,6 @@ pre.codeblock-customizer-pre .cbc-line-num {
 }
 
 /* collapsed embedded code */
-.markdown-embed .markdown-preview-view .markdown-preview-section {
-  &:has(.codeblock-customizer-pre-parent):has(.codeblock-customizer-codeblock-collapsed),
-  &:has(.codeblock-customizer-pre-parent):has(.codeblock-customizer-lines-below-collapsed) {
-    min-height: unset !important;
-  }
+.markdown-embed .markdown-preview-view .markdown-preview-section.has-folded-codeblock {
+  min-height: unset !important;
 }

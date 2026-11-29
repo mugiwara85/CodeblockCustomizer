@@ -153,9 +153,7 @@ body.codeblock-customizer-style-codeblock-border-left:not(.codeblock-customizer-
   border-bottom-left-radius: 0 !important;
   border-top-left-radius: 0 !important;
 }
-body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-header-container-specific:not(:has(div > img.codeblock-customizer-icon)) .codeblock-customizer-header-language-tag,
-body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-header-group-container.hasLangBorderColor:not(:has(div > img.codeblock-customizer-icon)) .codeblock-customizer-header-group-tab:first-child,
-body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-header-container-specific:not(:has(div > img.codeblock-customizer-icon)) .codeblock-customizer-header-group-tab {
+body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag {
   border-bottom-left-radius: 0 !important;
   border-top-left-radius: 0 !important;
 }
@@ -257,7 +255,7 @@ body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-head
 .codeblock-customizer-show-grouped-add-remove-buttons .markdown-source-view .codeblock-customizer-header-group-tab {
   padding-right: 0;
 }
-.codeblock-customizer-show-grouped-add-remove-buttons .codeblock-customizer-header-group-tab:has(+ .codeblock-customizer-tab-add) {
+.codeblock-customizer-show-grouped-add-remove-buttons .codeblock-customizer-header-group-tab.is-before-tab-add {
   border-right-color: transparent;
   border-top-right-radius: var(--border-radius);
 }
@@ -813,18 +811,18 @@ body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-head
   float: left;
 }
 
-.codeblock-customizer .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number-hide) .codeblock-customizer-annotation-icon,
+.codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-hide .codeblock-customizer-annotation-icon,
 .codeblock-customizer .markdown-source-view .HyperMD-codeblock:not(.codeblock-customizer-line-number) .codeblock-customizer-annotation-icon {
   left: 2px;
 }
 
 /* normal */
-.codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number) .codeblock-customizer-annotation-icon {
+.codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view .HyperMD-codeblock.has-linenr-default .codeblock-customizer-annotation-icon {
   left: calc(var(--gutter-width, 0px) + var(--line-number-gutter-width) + 2px);
 }
 
 /* ln */
-.codeblock-customizer .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number-specific) .codeblock-customizer-annotation-icon {
+.codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-specific .codeblock-customizer-annotation-icon {
   left: calc(var(--gutter-padding, var(--gutter-width, var(--line-number-gutter-width))) + 2px);
 }
 
@@ -1124,7 +1122,7 @@ pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .code
   display: none;
 }
 
-.codeblock-customizer .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number-specific-number) {
+.codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-specific-nr {
   --gutter-width: var(--line-number-gutter-width);
   padding-left: calc(var(--gutter-padding, var(--gutter-width)) + var(--line-number-gutter-padding)) !important;
 }
@@ -1158,11 +1156,11 @@ pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .code
   background-color: rgba(0, 0, 0, 0);
 }
 
-.codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view [class*=codeblock-customizer-line].HyperMD-codeblock:has(.codeblock-customizer-line-number) {
+.codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view [class*=codeblock-customizer-line].HyperMD-codeblock.has-linenr-default {
   padding-left: calc(var(--line-number-gutter-width) + var(--line-number-gutter-padding));
 }
 
-.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].HyperMD-codeblock:has(.codeblock-customizer-line-number-specific) {
+.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].HyperMD-codeblock.has-linenr-specific {
   padding-left: calc(var(--line-number-gutter-width) + var(--line-number-gutter-padding));
 }
 .codeblock-customizer .markdown-source-view [class^=codeblock-customizer-line][style*="--level:"] {
@@ -1440,11 +1438,11 @@ pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .code
 }
 
 /* Prevent Line Wraps */
-.HyperMD-codeblock:has(> .cm-widgetBuffer):not(.codeblock-customizer-nowrap) {
+.HyperMD-codeblock.has-widget:not(.codeblock-customizer-nowrap) {
   white-space: nowrap;
 }
 
-.HyperMD-codeblock:has(> .cm-widgetBuffer):not(.codeblock-customizer-nowrap) > .cm-hmd-codeblock {
+.HyperMD-codeblock.has-widget:not(.codeblock-customizer-nowrap) > .cm-hmd-codeblock {
   white-space: break-spaces;
 }
 
@@ -1538,7 +1536,7 @@ pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .code
   height: 0;
   content: "";
 }
-.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap:has(.cbc-line-num)::after {
+.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap.has-linenr::after {
   width: calc(var(--cbc-min-scroll-width, 0px) + var(--line-number-gutter-width, 0px) + var(--line-number-gutter-padding, 0px));
 }
 .codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap .codeblock-customizer-hidden-line-container,
@@ -1546,8 +1544,8 @@ pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .code
   overflow: visible;
   width: max(100%, var(--cbc-min-scroll-width, 0px));
 }
-.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap:has(.cbc-line-num) .codeblock-customizer-hidden-line-container,
-.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap:has(.cbc-line-num) .codeblock-customizer-line-separator {
+.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap.has-linenr .codeblock-customizer-hidden-line-container,
+.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap.has-linenr .codeblock-customizer-line-separator {
   width: max(100%, var(--cbc-min-scroll-width, 0px) + var(--line-number-gutter-width, 0px) + var(--line-number-gutter-padding, 0px));
 }
 .codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap .codeblock-customizer-hidden-line-gutter,
@@ -1651,12 +1649,7 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 }
 
 /* previous codeblock */
-.codeblock-customizer-pre-parent:has(+ .codeblock-customizer-pre-parent > .is-output) > pre {
-  margin-bottom: 0 !important;
-}
-
-/* grouped blocks */
-.codeblock-customizer-pre-parent:has(pre.displayedInGroup):has(~ .codeblock-customizer-pre-parent > .is-output) > pre {
+.codeblock-customizer-pre-parent.is-before-output > pre {
   margin-bottom: 0 !important;
 }
 
@@ -1684,10 +1677,10 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 .codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap .codeblock-customizer-prompt-cmd-output::before {
   display: none;
 }
-.codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap:has(.cbc-line-num) {
+.codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap.has-linenr {
   padding-left: 0 !important;
 }
-.codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap:has(.cbc-line-num) .codeblock-customizer-prompt-cmd-output::before {
+.codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap.has-linenr .codeblock-customizer-prompt-cmd-output::before {
   display: inline-block;
 }
 
@@ -1794,7 +1787,7 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 
 /* remove margin and padding for first backtick when editing */
 body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container,
-.cm-s-obsidian span.cm-formatting-code:has(+ span.cm-inline-code:not(.cm-formatting-code)) {
+.cm-s-obsidian span.cm-formatting-code {
   padding-right: 0 !important;
   padding-left: var(--inline-code-padding-horizontal) !important;
   border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
@@ -1804,7 +1797,7 @@ body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-c
 
 /* inline code icon container */
 body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container,
-.codeblock-customizer.codeblock-customizer-show-inline-code-icons :is(.markdown-rendered, .markdown-source-view) code.codeblock-customizer-inline-code:has(.codeblock-customizer-inline-icon-wrapper) {
+.codeblock-customizer.codeblock-customizer-show-inline-code-icons :is(.markdown-rendered, .markdown-source-view) code.codeblock-customizer-inline-code.has-inline-icon {
   padding-left: 0 !important;
 }
 
@@ -2224,16 +2217,16 @@ body.codeblock-customizer-always-show-copy-code-button .codeblock-customizer-hea
 .codeblock-customizer-collapseIconRight.codeblock-customizer-show-langnames-always .markdown-source-view .codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang, .noCollapseIcon) + .HyperMD-codeblock-begin .codeblock-customizer-button-container {
   right: 38px;
 }
-.codeblock-customizer-collapseIconRight .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container-specific:not(.noCollapseIcon)) .codeblock-customizer-button-container {
+.codeblock-customizer-collapseIconRight .markdown-rendered .codeblock-customizer-pre.has-header-specific:not(.has-header-nocollapse) .codeblock-customizer-button-container {
   right: 38px;
 }
 .codeblock-customizer-collapseIconRight .markdown-rendered .codeblock-customizer-header-group-container:not(.noCollapseIcon) .codeblock-customizer-button-container {
   right: 38px;
 }
-.codeblock-customizer-collapseIconRight.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang, .noCollapseIcon) ~ .codeblock-customizer-button-container {
+.codeblock-customizer-collapseIconRight.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-header-container:not(.noCollapseIcon) ~ .codeblock-customizer-button-container {
   right: 38px;
 }
-.codeblock-customizer-collapseIconRight.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang, .noCollapseIcon) ~ .codeblock-customizer-button-container {
+.codeblock-customizer-collapseIconRight.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-header-container:not(.noCollapseIcon) ~ .codeblock-customizer-button-container {
   right: 38px;
 }
 
@@ -2256,7 +2249,7 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
 .markdown-rendered .codeblock-customizer-header-group-container.collapsed .codeblock-customizer-button-container .codeblock-customizer-snapshot-button {
   display: none;
 }
-.markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container-specific) .codeblock-customizer-button-container,
+.markdown-rendered .codeblock-customizer-pre.has-header-specific .codeblock-customizer-button-container,
 .markdown-rendered .codeblock-customizer-header-group-container .codeblock-customizer-button-container {
   top: 0;
 }
@@ -2271,18 +2264,18 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
   flex-wrap: nowrap;
 }
 
-.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang)) .codeblock-customizer-button-container {
+.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-pre.has-header-default.has-header-lang .codeblock-customizer-button-container {
   top: 0;
 }
 
-.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang)) .codeblock-customizer-button-container {
+.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-pre.has-header-default.has-header-lang .codeblock-customizer-button-container {
   top: 0;
 }
 
-.codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang)) .codeblock-customizer-button-container,
-.codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container-specific) .codeblock-customizer-button-container,
+.codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-pre.has-header-default.has-header-lang .codeblock-customizer-button-container,
+.codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-pre.has-header-specific .codeblock-customizer-button-container,
 .codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-header-group-container .codeblock-customizer-button-container,
-.codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container) .codeblock-customizer-button-container {
+.codeblock-customizer-header-collapse-command .markdown-rendered .codeblock-customizer-pre.has-header-default .codeblock-customizer-button-container {
   top: 0;
 }
 
@@ -2652,7 +2645,7 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
   transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 @media (hover: hover) {
-  .settings-group:has(> summary:hover) {
+  .settings-group.is-summary-hover {
     border-color: var(--background-modifier-border-hover);
     background-color: var(--background-secondary-alt);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -2827,7 +2820,7 @@ pre.codeblock-customizer-pre .cbc-line-num {
 }
 
 /* collapsed embedded code */
-.markdown-embed .markdown-preview-view .markdown-preview-section:has(.codeblock-customizer-pre-parent):has(.codeblock-customizer-codeblock-collapsed), .markdown-embed .markdown-preview-view .markdown-preview-section:has(.codeblock-customizer-pre-parent):has(.codeblock-customizer-lines-below-collapsed) {
+.markdown-embed .markdown-preview-view .markdown-preview-section.has-folded-codeblock {
   min-height: unset !important;
 }
 
@@ -2841,7 +2834,7 @@ pre.codeblock-customizer-pre .cbc-line-num {
   height: 100%;
   float: left;
 }
-.markdown-rendered div.has-prompt:has(> .codeblock-customizer-line-text) {
+.markdown-rendered div.has-prompt.codeblock-customizer-line-wrapper {
   display: flow-root;
 }
 .markdown-rendered .codeblock-customizer-prompt,

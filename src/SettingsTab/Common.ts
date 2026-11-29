@@ -99,7 +99,9 @@ export function createDetailsGroup(container: HTMLElement, title: string, key: s
   if ((settings as Record<string, boolean>)[key]) {
     details.open = true;
   }
-  details.createEl('summary', { text: title });
+  const summary = details.createEl('summary', { text: title });
+  summary.addEventListener('mouseenter', () => details.addClass('is-summary-hover'));
+  summary.addEventListener('mouseleave', () => details.removeClass('is-summary-hover'));
   details.addEventListener('toggle', () => {
     if (getCurrentSearch()) {
       return;

@@ -130,6 +130,7 @@ export function hideFenceLinesExtension(plugin: CodeBlockCustomizerPlugin, setti
         const buttonConfigs = createButtonConfigs(codeBlockStartPos, codeBlockEndPos, view.state, parameters);
         const modifierKey = plugin.settings.pluginSettings.codeblock.buttons.modifierKey;
         decorations.push(Decoration.widget({ widget: new buttonWidget(buttonConfigs, pos, modifierKey), side: -1 }).range(buttonLineStartPos));
+        decorations.push(Decoration.line({ attributes: { class: 'has-widget' } }).range(buttonLineStartPos));
       }
       return decorations;
     }

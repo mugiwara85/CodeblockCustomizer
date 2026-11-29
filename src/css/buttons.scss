@@ -298,7 +298,7 @@ body.codeblock-customizer-always-show-copy-code-button .codeblock-customizer-hea
   }
 
   .markdown-rendered {
-    .codeblock-customizer-pre:has(.codeblock-customizer-header-container-specific:not(.noCollapseIcon)) .codeblock-customizer-button-container {
+    .codeblock-customizer-pre.has-header-specific:not(.has-header-nocollapse) .codeblock-customizer-button-container {
       right: 38px;
     }
 
@@ -307,11 +307,11 @@ body.codeblock-customizer-always-show-copy-code-button .codeblock-customizer-hea
     }
   }
 
-  &.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang, .noCollapseIcon)~.codeblock-customizer-button-container {
+  &.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-header-container:not(.noCollapseIcon)~.codeblock-customizer-button-container {
     right: 38px;
   }
 
-  &.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang, .noCollapseIcon)~.codeblock-customizer-button-container {
+  &.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-header-container:not(.noCollapseIcon)~.codeblock-customizer-button-container {
     right: 38px;
   }
 }
@@ -347,7 +347,7 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
   }
 
   // move button-container to the header
-  .codeblock-customizer-pre:has(.codeblock-customizer-header-container-specific) .codeblock-customizer-button-container,
+  .codeblock-customizer-pre.has-header-specific .codeblock-customizer-button-container,
   .codeblock-customizer-header-group-container .codeblock-customizer-button-container {
     top: 0;
   }
@@ -372,19 +372,19 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
   }
 }
 
-.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang)) .codeblock-customizer-button-container {
+.codeblock-customizer-show-langicons-always .markdown-rendered .codeblock-customizer-pre.has-header-default.has-header-lang .codeblock-customizer-button-container {
   top: 0;
 }
 
-.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-pre:has(.codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang)) .codeblock-customizer-button-container {
+.codeblock-customizer-show-langnames-always .markdown-rendered .codeblock-customizer-pre.has-header-default.has-header-lang .codeblock-customizer-button-container {
   top: 0;
 }
 
 .codeblock-customizer-header-collapse-command .markdown-rendered {
-  .codeblock-customizer-pre:has(.codeblock-customizer-header-container:not(.codeblock-customizer-language-nolang)) .codeblock-customizer-button-container,
-  .codeblock-customizer-pre:has(.codeblock-customizer-header-container-specific) .codeblock-customizer-button-container,
+  .codeblock-customizer-pre.has-header-default.has-header-lang .codeblock-customizer-button-container,
+  .codeblock-customizer-pre.has-header-specific .codeblock-customizer-button-container,
   .codeblock-customizer-header-group-container .codeblock-customizer-button-container,
-  .codeblock-customizer-pre:has(.codeblock-customizer-header-container) .codeblock-customizer-button-container {
+  .codeblock-customizer-pre.has-header-default .codeblock-customizer-button-container {
     top: 0;
   }
 }

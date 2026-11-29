@@ -70,7 +70,7 @@ export function annotationsExtension(plugin: CodeBlockCustomizerPlugin, settings
             let title: string | undefined;
 
             if (match && match.groups) {
-              type = match.groups.type;
+              type = match.groups.type.toLowerCase();
               content = match.groups.content;
               title = match.groups.title;
             } else if (plugin.settings.pluginSettings.annotations.convertAllComments) {
@@ -83,6 +83,7 @@ export function annotationsExtension(plugin: CodeBlockCustomizerPlugin, settings
             // hide comment node
             decorations.push(Decoration.replace({}).range(node.from, node.to));
             decorations.push(Decoration.widget({ widget: new AnnotationIconWidget(type, content.trim(), plugin, title), side: -1 }).range(line.from));
+            decorations.push(Decoration.line({ attributes: { class: 'has-widget' } }).range(line.from));
           },
         });
       }

@@ -326,6 +326,8 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
         let previousLineStartPos: number | null = null;
         const blockFirstLine = htmlBlock ? view.state.doc.lineAt(htmlBlock.from).number : firstCodeBlockLine;
         const blockLastLine = htmlBlock ? view.state.doc.lineAt(htmlBlock.to).number : lastCodeBlockLine;
+        const showLineNumbers = settings.pluginSettings.codeblock.enableLineNumbers || parameters.isSpecificNumber || parameters.showNumbers === "specific";
+        const lineNumberLineClass = showLineNumbers ? ` has-widget ${getLineNumberLineClass(parameters)}` : '';
 
         for (let line = firstCodeBlockLine; line <= lastCodeBlockLine; line++) {
           const isOpenLine = line === firstCodeBlockLine;
@@ -349,7 +351,7 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
               const firstContentLine = htmlStartHasCode ? firstCodeBlockLine : firstCodeBlockLine + 1;
               if (previousLineEndPos !== null && previousLineStartPos !== null && line > firstContentLine) {
                 decorations.push(Decoration.widget({ widget: new LineSeparatorWidget(), side: 1 }).range(previousLineEndPos));
-                decorations.push(Decoration.line({ attributes: { class: "codeblock-customizer-line-with-jump" } }).range(previousLineStartPos));
+                decorations.push(Decoration.line({ attributes: { class: "codeblock-customizer-line-with-jump has-widget" } }).range(previousLineStartPos));
               }
             }
           }
@@ -364,6 +366,7 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
           if (htmlBlock) {
             lineClass += ` ${getHtmlCodeBlockLineClass(line === blockFirstLine, line === blockLastLine)}`;
           }
+          lineClass += lineNumberLineClass;
           decorations.push(Decoration.line({ attributes: { class: lineClass, style: gutterStyle } }).range(lineStartPos));
 
           previousLineEndPos = currentLine.to;
@@ -379,7 +382,7 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
           }
 
           // line number
-          if (settings.pluginSettings.codeblock.enableLineNumbers || parameters.isSpecificNumber || parameters.showNumbers === "specific") {
+          if (showLineNumbers) {
             const number = (startLine || endLine) ? " " : lineNumber.toString();
             decorations.push(Decoration.widget({ widget: new LineNumberWidget(number, parameters, spanClass), }).range(lineStartPos));
           }
@@ -401,10 +404,11 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
 
               if (promptPart?.node && promptPart.key) {
                 decorations.push(Decoration.widget({ widget: new NodeWidget(promptPart.node, promptPart.key) }).range(lineStartPos));
+                decorations.push(Decoration.line({ attributes: { class: `has-widget` } }).range(lineStartPos));
               }
 
               if (promptRenderResult.output.length > 0) {
-                decorations.push(Decoration.line({ attributes: { class: `has-prompt-output` } }).range(lineStartPos));
+                decorations.push(Decoration.line({ attributes: { class: `has-prompt-output has-widget` } }).range(lineStartPos));
                 for (const out of promptRenderResult.output) {
                   decorations.push(Decoration.widget({ widget: new LineWidget(out.text, out.className), side: 1 }).range(currentLine.to));
                 }
@@ -427,11 +431,11 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
                 // hidden range starts at first content line ==> insert widget at start of the first visible line after
                 const fenceLine = view.state.doc.line(firstCodeBlockLine);
                 decorations.push(Decoration.widget({ widget: new HiddenLinesWidget(range.lineCount, range.from, range.to, parameters.showNumbers === "specific"), side: -1 }).range(fenceLine.to));
-                decorations.push(Decoration.line({ attributes: { class: "has-hidden-lines" } }).range(fenceLine.from));
+                decorations.push(Decoration.line({ attributes: { class: "has-hidden-lines has-widget" } }).range(fenceLine.from));
               } else if (line === range.startLine - 1) {
                 // normal case ==> insert widget at the end of the line before the hidden range
                 decorations.push(Decoration.widget({ widget: new HiddenLinesWidget(range.lineCount, range.from, range.to, parameters.showNumbers === "specific"), side: 1 }).range(currentLine.to));
-                decorations.push(Decoration.line({ attributes: { class: "has-hidden-lines" } }).range(previousLineStartPos));
+                decorations.push(Decoration.line({ attributes: { class: "has-hidden-lines has-widget" } }).range(previousLineStartPos));
               }
             }
           }
@@ -446,10 +450,10 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
           const currentLine = view.state.doc.line(line);
           const beforeCode = line < firstCodeBlockLine;
           const emptyPromptResult: PromptLineRenderResult = { styledParts: [], output: [], matchedLength: 0, lineClassName: null, isRoot: false };
-          const lineClass = getLineClass(parameters, lineNumber, beforeCode, !beforeCode, currentLine, decorations, highlightRules, emptyPromptResult) + ` ${getHtmlCodeBlockLineClass(line === blockFirstLine, line === blockLastLine)}`;
+          const lineClass = getLineClass(parameters, lineNumber, beforeCode, !beforeCode, currentLine, decorations, highlightRules, emptyPromptResult) + ` ${getHtmlCodeBlockLineClass(line === blockFirstLine, line === blockLastLine)}` + lineNumberLineClass;
           decorations.push(Decoration.line({ attributes: { class: lineClass, style: gutterStyle } }).range(currentLine.from));
 
-          if (settings.pluginSettings.codeblock.enableLineNumbers || parameters.isSpecificNumber || parameters.showNumbers === "specific") {
+          if (showLineNumbers) {
             const spanClass = line === blockFirstLine ? `codeblock-customizer-line-number-first` : line === blockLastLine ? `codeblock-customizer-line-number-last` : "";
             decorations.push(Decoration.widget({ widget: new LineNumberWidget(" ", parameters, spanClass), }).range(currentLine.from));
           }
@@ -559,6 +563,14 @@ export function mainViewPluginExtension(plugin: CodeBlockCustomizerPlugin, setti
   }// LineSeparatorWidget
 
   /* functions */
+
+  function getLineNumberLineClass(parameters: CBCParameters): string {
+    if (parameters.showNumbers === "specific") {
+      return parameters.isSpecificNumber ? 'has-linenr has-linenr-specific has-linenr-specific-nr' : 'has-linenr has-linenr-specific';
+    }
+    
+    return parameters.showNumbers === "hide" ? 'has-linenr has-linenr-hide' : 'has-linenr has-linenr-default';
+  }// getLineNumberLineClass
 
   function getGutterStyle(parameters: CBCParameters, rawLineCount: number, defaultCharWidth: number) {
     const maxLineNumber = getMaxLineNumber(parameters, rawLineCount);

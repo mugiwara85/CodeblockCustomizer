@@ -267,6 +267,7 @@ export function groupedCodeBlocksExtension(plugin: CodeBlockCustomizerPlugin, se
       view.dispatch({ changes: { from: insertPos, to: insertPos, insert: newBlockText } });
     };
 
+    tabsContainer.lastElementChild?.classList.add('is-before-tab-add');
     tabsContainer.appendChild(addButton);
   }// addAddTabButton
 

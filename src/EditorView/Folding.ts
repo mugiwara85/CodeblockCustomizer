@@ -500,7 +500,8 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
       }
 
       const fadeOutLine = state.doc.line(i);
-      const fadeOutDecoration = Decoration.line({ attributes: { class: `codeblock-customizer-fade-out-line${fadeIdx}` } });
+      const widgetClass = fadeIdx === fadeOutLineCount - 1 ? ' has-widget' : '';
+      const fadeOutDecoration = Decoration.line({ attributes: { class: `codeblock-customizer-fade-out-line${fadeIdx}${widgetClass}` } });
       effects.push(semiFade.of(fadeOutDecoration.range(fadeOutLine.from, fadeOutLine.from)));
       fadeIdx++;
       if (fadeIdx === fadeOutLineCount) {

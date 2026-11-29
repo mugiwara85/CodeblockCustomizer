@@ -88,7 +88,7 @@
   }
 }
 
-.codeblock-customizer .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number-specific-number) {
+.codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-specific-nr {
   --gutter-width: var(--line-number-gutter-width);
 
   padding-left: calc(var(--gutter-padding, var(--gutter-width)) + var(--line-number-gutter-padding)) !important;
@@ -136,13 +136,13 @@
 }
 
 .codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view {
-  [class*="codeblock-customizer-line"].HyperMD-codeblock:has(.codeblock-customizer-line-number) {
+  [class*="codeblock-customizer-line"].HyperMD-codeblock.has-linenr-default {
     padding-left: calc(var(--line-number-gutter-width) + var(--line-number-gutter-padding));
   }
 }
 
 .codeblock-customizer .markdown-source-view {
-  [class*="codeblock-customizer-line"].HyperMD-codeblock:has(.codeblock-customizer-line-number-specific) {
+  [class*="codeblock-customizer-line"].HyperMD-codeblock.has-linenr-specific {
     padding-left: calc(var(--line-number-gutter-width) + var(--line-number-gutter-padding));
   }
 

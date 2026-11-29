@@ -58,7 +58,7 @@
 
 /* remove margin and padding for first backtick when editing */
 body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container,
-.cm-s-obsidian span.cm-formatting-code:has(+ span.cm-inline-code:not(.cm-formatting-code)) {
+.cm-s-obsidian span.cm-formatting-code {
   padding-right: 0 !important;
   padding-left: var(--inline-code-padding-horizontal) !important;
   border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
@@ -68,7 +68,7 @@ body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-c
 
 /* inline code icon container */
 body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container,
-.codeblock-customizer.codeblock-customizer-show-inline-code-icons :is(.markdown-rendered, .markdown-source-view) code.codeblock-customizer-inline-code:has(.codeblock-customizer-inline-icon-wrapper) {
+.codeblock-customizer.codeblock-customizer-show-inline-code-icons :is(.markdown-rendered, .markdown-source-view) code.codeblock-customizer-inline-code.has-inline-icon {
   padding-left: 0 !important;
 }
 

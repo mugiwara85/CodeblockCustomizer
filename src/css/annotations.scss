@@ -41,19 +41,19 @@
 
 .codeblock-customizer .markdown-source-view {
   // ln false - linenumbers disabled
-  .HyperMD-codeblock:has(.codeblock-customizer-line-number-hide) .codeblock-customizer-annotation-icon,
+  .HyperMD-codeblock.has-linenr-hide .codeblock-customizer-annotation-icon,
   .HyperMD-codeblock:not(.codeblock-customizer-line-number) .codeblock-customizer-annotation-icon {
     left: 2px;
   }
 }
 
 /* normal */
-.codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number) .codeblock-customizer-annotation-icon {
+.codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view .HyperMD-codeblock.has-linenr-default .codeblock-customizer-annotation-icon {
   left: calc(var(--gutter-width, 0px) + var(--line-number-gutter-width) + 2px);
 }
 
 /* ln */
-.codeblock-customizer .markdown-source-view .HyperMD-codeblock:has(.codeblock-customizer-line-number-specific) .codeblock-customizer-annotation-icon {
+.codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-specific .codeblock-customizer-annotation-icon {
   left: calc(var(--gutter-padding, var(--gutter-width, var(--line-number-gutter-width))) + 2px);
 }
 

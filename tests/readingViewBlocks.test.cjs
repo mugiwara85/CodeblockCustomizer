@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers/load.cjs');
 
-const { extractCodeBlocksFromSection, extractCodeBlocksFromAdmonition, getBlockLine, getHtmlCodeBlockData, findHtmlCodeBlocks, escapeHtml } = load('src/ReadingView/ReadingViewUtils.ts', 'src/HtmlCodeBlocks.ts');
+const { extractCodeBlocksFromSection, extractCodeBlocksFromAdmonition, getBlockLine, getHtmlCodeBlockData, findHtmlCodeBlocks, escapeHtml, updateBeforeOutputClass } = load('src/ReadingView/ReadingViewUtils.ts', 'src/HtmlCodeBlocks.ts');
 
 test('blocks of a list section get their own line, not the section start', () => {
   const section = [
@@ -106,4 +106,46 @@ test('a backtick line with backticks in the info string (```f```) is inline code
 
   // tilde fences may contain backticks in the info string
   assert.equal(extractCodeBlocksFromSection(['~~~js `x`', 'a', '~~~']).length, 1);
+});
+
+// fake reading view sections (.el-pre.codeblock-customizer-pre-parent) with a <pre> that has the given classes
+function preParent(...preClasses) {
+  const classes = new Set(['codeblock-customizer-pre-parent']);
+  return {
+    classes,
+    classList: { contains: c => classes.has(c) },
+    toggleClass: (c, value) => value ? classes.add(c) : classes.delete(c),
+    querySelector: selector => preClasses.includes(selector.match(/pre\.(\S+)$/)?.[1]) ? {} : null,
+  };
+}
+function siblings(...els) {
+  els.forEach((el, i) => { el.previousElementSibling = els[i - 1] ?? null; el.nextElementSibling = els[i + 1] ?? null; });
+}
+const beforeOutput = el => el.classes.has('is-before-output');
+
+test('output parameter: the block before an output block gets is-before-output, in any render order', () => {
+  const a = preParent(), b = preParent(), out = preParent('is-output');
+  siblings(a, b, out);
+  updateBeforeOutputClass(out);
+  assert.deepEqual([a, b, out].map(beforeOutput), [false, true, false]);
+
+  // the block before is rendered after the output block
+  const c = preParent(), out2 = preParent('is-output');
+  siblings(c, out2);
+  updateBeforeOutputClass(c);
+  assert.equal(beforeOutput(c), true);
+
+  // the output block is re-rendered without the output parameter
+  const d = preParent(), normal = preParent();
+  siblings(d, normal);
+  d.toggleClass('is-before-output', true);
+  updateBeforeOutputClass(normal);
+  assert.equal(beforeOutput(d), false);
+});
+
+test('output parameter: all blocks of the group directly before the output block, not an earlier group', () => {
+  const earlier = preParent('displayedInGroup'), text = preParent(), g1 = preParent('displayedInGroup'), g2 = preParent('displayedInGroup'), out = preParent('is-output');
+  siblings(earlier, text, g1, g2, out);
+  updateBeforeOutputClass(g2); // called by the grouped renderer for the last block of the group
+  assert.deepEqual([earlier, text, g1, g2, out].map(beforeOutput), [false, false, true, true, false]);
 });

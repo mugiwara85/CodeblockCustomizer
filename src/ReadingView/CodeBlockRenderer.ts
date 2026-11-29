@@ -5,7 +5,7 @@ import CodeBlockCustomizerPlugin from "../main";
 import { CodeblockCustomizerSettings, FoldingScope } from "../Settings";
 import { DEFAULT_COLLAPSE_TEXT, fadeOutLineCount, UNCOLLAPSE_EVENT } from "../Const";
 import { FoldCommand, FoldingState } from "../EditorView/EditorEffects";
-import { createButtons, toggleFold, extractLinesFromHTML, attachEventListeners, renderCodeBlockLines, CodeBlockData, extractCodeBlocksFromSection, extractCodeBlocksFromAdmonition, reassignFadeOutClasses, getHtmlCodeBlockData, prepareHtmlCodeElement, getBlockLine } from "./ReadingViewUtils";
+import { createButtons, toggleFold, extractLinesFromHTML, attachEventListeners, renderCodeBlockLines, CodeBlockData, extractCodeBlocksFromSection, extractCodeBlocksFromAdmonition, reassignFadeOutClasses, getHtmlCodeBlockData, prepareHtmlCodeElement, getBlockLine, setPreHeaderClasses, updateEmbedFoldClass, updateBeforeOutputClass } from "./ReadingViewUtils";
 import { CBCParameters, getAllParameters } from "../Parsing";
 import { countHtmlCodeElements, findHtmlCodeBlocks, isHtmlCodeBlockStart } from "../HtmlCodeBlocks";
 
@@ -449,8 +449,19 @@ export class CodeBlockRenderer extends MarkdownRenderChild {
 
     this.applyBaseStyling(preElement, parameters, codeblockLanguageSpecificClass, isPrinting);
 
-    if (preElement.parentElement) {
-      preElement.parentElement.classList.add(`codeblock-customizer-pre-parent`);
+    const preParent = preElement.parentElement;
+    if (preParent) {
+      preParent.classList.add(`codeblock-customizer-pre-parent`);
+      const updateDomClasses = () => {
+        updateBeforeOutputClass(preParent);
+        updateEmbedFoldClass(preElement);
+      };
+      
+      if (preParent.isConnected) {
+        updateDomClasses();
+      } else {
+        this.register(preParent.onNodeInserted(updateDomClasses, true));
+      }
     }
     if (this.plugin.executeCodeObservers.has(preElement)) {
       this.plugin.executeCodeObservers.get(preElement)?.disconnect();
@@ -470,6 +481,7 @@ export class CodeBlockRenderer extends MarkdownRenderChild {
 
     if (specificHeader || !isPrinting) {
       frag.appendChild(header);
+      setPreHeaderClasses(preElement, header);
     }
     frag.appendChild(buttons);
 
@@ -565,6 +577,7 @@ export class CodeBlockRenderer extends MarkdownRenderChild {
     preElement.querySelector(".codeblock-customizer-header-container")?.remove();
     preElement.querySelector(".codeblock-customizer-header-container-specific")?.remove();
     preElement.querySelector(".codeblock-customizer-button-container")?.remove();
+    setPreHeaderClasses(preElement, null);
   }// cleanupPreviousElements
 
   private async applyInitialFoldState(preElement: HTMLElement, parameters: CBCParameters, charPos: number | undefined, codeblockLines: string[]) {
@@ -622,6 +635,7 @@ export class CodeBlockRenderer extends MarkdownRenderChild {
       } else {
         preElement.classList.add('codeblock-customizer-codeblock-collapsed');
       }
+      updateEmbedFoldClass(preElement);
       if (rememberedState === undefined && globalCommand === FoldCommand.Default) {
         preElement.classList.add('codeblock-customizer-codeblock-default-collapse');
       }

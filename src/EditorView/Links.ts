@@ -100,6 +100,7 @@ export function linksExtension(plugin: CodeBlockCustomizerPlugin, settings: Code
             renderLink(fullMatch, match, node, startPosition, decorations);
           } else {
             decorations.push(Decoration.replace({ widget: new createLink(fullMatch, sourcePath, plugin) }).range(from, to));
+            decorations.push(Decoration.line({ attributes: { class: 'has-widget' } }).range(state.doc.lineAt(from).from));
           }
         }
       }

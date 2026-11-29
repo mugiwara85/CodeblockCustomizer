@@ -13,7 +13,7 @@
     }
   }
 
-  div.has-prompt:has(> .codeblock-customizer-line-text) {
+  div.has-prompt.codeblock-customizer-line-wrapper {
     display: flow-root;
   }
 
