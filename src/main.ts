@@ -6,7 +6,7 @@ import { EditorView, DecorationSet } from "@codemirror/view";
 import { DEFAULT_SETTINGS, CodeblockCustomizerSettings, FoldingPersistence, TabPersistence, ColorTheme, PluginSettings, HighlightStyle } from './Settings';
 import { DEFAULT_SYNTAX_THEMES } from './SyntaxThemeDefaults';
 import { SettingsTab } from "./SettingsTab/SettingsTab";
-import { loadIcons, BLOBS, updateSettingStyles, clearSettingStyles, getTargetDocuments, mergeBorderColorsToLanguageSpecificColors, loadSyntaxHighlightForCustomLanguages, customLanguageConfig, getFileCacheAndContentLines, indentCodeBlock, unIndentCodeBlock, registerExecuteCodeSyntaxHighlighting, unregisterExecuteCodeSyntaxHighlighting, getExecuteCodeLanguages, refreshCachedMode, parseCustomPrismLanguages, unloadCustomPrismLanguages, isSpecificHeader, determineDefaultFoldState, getVisibleLineCount, dropDeletedColors } from "./Utils";
+import { loadIcons, BLOBS, updateSettingStyles, clearSettingStyles, getTargetDocuments, mergeBorderColorsToLanguageSpecificColors, loadSyntaxHighlightForCustomLanguages, customLanguageConfig, getFileCacheAndContentLines, indentCodeBlock, unIndentCodeBlock, registerExecuteCodeSyntaxHighlighting, unregisterExecuteCodeSyntaxHighlighting, getExecuteCodeLanguages, refreshCachedMode, parseCustomPrismLanguages, unloadCustomPrismLanguages, isSpecificHeader, determineDefaultFoldState, getVisibleLineCount, dropDeletedColors, adoptSettingStyles } from "./Utils";
 import { extensions } from "./EditorView/EditorExtensions";
 import { CodeBlockPositions } from "./EditorView/CodeBlockPositions";
 import { GroupedCodeBlockRenderChild } from "./ReadingView/GroupedCodeBlockRenderer";
@@ -683,6 +683,7 @@ export default class CodeBlockCustomizerPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on('window-open', (_workspaceWindow, win) => {
       win.document.body?.classList.add('codeblock-customizer');
       updateSettingStyles(this.settings, this.app);
+      adoptSettingStyles(win.document);
     }));
 
     this.registerEvent(this.app.vault.on('delete', (file: TAbstractFile) => {

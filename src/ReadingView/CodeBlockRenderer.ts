@@ -1,6 +1,6 @@
 import { MarkdownRenderChild, MarkdownPostProcessorContext, MarkdownSectionInformation, MarkdownPreviewRenderer, CachedMetadata, SectionCache } from "obsidian";
 
-import { getLanguageIcon, createContainer, createCodeblockLang, createCodeblockIcon, createFileName, createCodeblockCollapse, getCurrentMode, getBorderColorByLanguage, getLanguageSpecificColorClass, getPropertyFromLanguageSpecificColors, getLanguageConfig, getFileCacheAndContentLines, isPluginLoaded, normalizeIndentation, removeFenceIndentation, isSpecificHeader, determineDefaultFoldState, isFoldDisabled, getVisibleLineCount, loadCustomPrismLanguages, isCustomPrismLanguage, getPrism, setTrustedHtml } from "../Utils";
+import { getLanguageIcon, createContainer, createCodeblockLang, createCodeblockIcon, createFileName, createCodeblockCollapse, getCurrentMode, getBorderColorByLanguage, getLanguageSpecificColorClass, getPropertyFromLanguageSpecificColors, getLanguageConfig, getFileCacheAndContentLines, isPluginLoaded, normalizeIndentation, removeFenceIndentation, isSpecificHeader, determineDefaultFoldState, isFoldDisabled, getVisibleLineCount, loadCustomPrismLanguages, isCustomPrismLanguage, getPrism, setTrustedHtml, adoptSettingStyles } from "../Utils";
 import CodeBlockCustomizerPlugin from "../main";
 import { CodeblockCustomizerSettings, FoldingScope } from "../Settings";
 import { DEFAULT_COLLAPSE_TEXT, fadeOutLineCount, UNCOLLAPSE_EVENT } from "../Const";
@@ -90,6 +90,9 @@ export class CodeBlockRenderer extends MarkdownRenderChild {
 
     if (isPrinting && !this.plugin.settings.pluginSettings.printing.enablePrintToPDFStyling) {
       return;
+    }
+    if (isPrinting) {
+      adoptSettingStyles(codeBlockElement.doc);
     }
 
     if (!codeBlockSectionInfo) {

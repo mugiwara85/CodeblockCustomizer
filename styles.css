@@ -386,7 +386,6 @@ body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-head
   position: absolute;
   top: 0;
   right: 0;
-  display: block;
   display: none;
   height: 100%;
   /* padding-right: 5px; */

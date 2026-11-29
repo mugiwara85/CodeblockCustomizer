@@ -13,11 +13,34 @@ import { CBCParameters } from "./Parsing";
 import { toBlob } from 'html-to-image';
 
 let cachedMode: "light" | "dark" | null = null;
-const SETTING_STYLE_ID = 'codeblock-customizer-styles';
+const settingStyleSheets = new WeakMap<Document, CSSStyleSheet>();
+let settingCssText = '';
+
+export function adoptSettingStyles(doc: Document): void {
+  let sheet = settingStyleSheets.get(doc);
+  if (!sheet) {
+    const win = doc.defaultView;
+    if (!win) {
+      return;
+    }
+    sheet = new win.CSSStyleSheet();
+    settingStyleSheets.set(doc, sheet);
+  }
+
+  sheet.replaceSync(settingCssText);
+
+  if (!doc.adoptedStyleSheets.includes(sheet)) {
+    doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
+  }
+}// adoptSettingStyles
 
 export function clearSettingStyles(app?: App): void {
   for (const doc of getTargetDocuments(app)) {
-    doc.getElementById(SETTING_STYLE_ID)?.remove();
+    const sheet = settingStyleSheets.get(doc);
+    if (sheet) {
+      doc.adoptedStyleSheets = doc.adoptedStyleSheets.filter(s => s !== sheet);
+      settingStyleSheets.delete(doc);
+    }
   }
 }// clearSettingStyles
 
@@ -989,17 +1012,9 @@ export function updateSettingStyles(settings: CodeblockCustomizerSettings, app: 
 
   const cssText = (formatStyles(modeColors, settings.pluginSettings) + buildModeStyling('light') + buildModeStyling('dark') + groupedHeaderStyles + textSettingsStyles + minimalSpecificStyling + promptColorStyles + annotationStyling + syntaxThemeStyles + inlineCodeExtraRules + pdfCodeColors).trim().replace(/[\r\n\s]+/g, ' ');
 
+  settingCssText = cssText;
   for (const doc of getTargetDocuments(app)) {
-    let styleTag = doc.getElementById(SETTING_STYLE_ID);
-    if (!styleTag) {
-      const head = doc.head || doc.getElementsByTagName('head')[0];
-      if (!head) {
-        continue;
-      }
-      // Dynamic user CSS variables, highlights, language rules, and syntax themes require a <style> tag so Obsidian's Export to PDF preserves styling (adoptedStyleSheets is ignored by PDF export)
-      styleTag = head.createEl('style', { attr: { id: SETTING_STYLE_ID } });
-    }
-    styleTag.textContent = cssText;
+    adoptSettingStyles(doc);
   }
 
   updateSettingClasses(settings.pluginSettings, app);
@@ -1123,7 +1138,7 @@ export function getColorOfCssVariable(cssVariable: string) {
 }// getColorOfCssVariable
 
 function cssColorToHex(color: string): string {
-  const context = activeDocument.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const context = createEl('canvas').getContext('2d', { willReadFrequently: true });
   if (!context || !CSS.supports('color', color)) {
     return "";
   }

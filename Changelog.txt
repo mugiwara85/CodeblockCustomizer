@@ -1,3 +1,8 @@
+- 1.5.1 (2026.11.29)
+  - Modified
+    - Generated styles are no longer added as a `<style>` element (required by the Obsidian community review). This should not change how anything looks
+    - Required minimum Obsidian version increased to 1.6.5 from 1.4.4
+
 - 1.5.0 (2026.11.29)
   - New
     - `expand` parameter: Expands code blocks to the full width when readable line length is enabled (#161)

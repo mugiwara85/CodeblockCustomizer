@@ -1,6 +1,6 @@
 import { MarkdownPostProcessorContext, MarkdownRenderChild } from "obsidian";
 
-import { getLanguageIcon, getInlineCodeIcon, addTextToClipboard, loadCustomPrismLanguages, getPrism, PrismInstance, setTrustedHtml } from "../Utils";
+import { getLanguageIcon, getInlineCodeIcon, addTextToClipboard, loadCustomPrismLanguages, getPrism, PrismInstance, setTrustedHtml, adoptSettingStyles } from "../Utils";
 import CodeBlockCustomizerPlugin from "../main";
 import { INLINE_CODE_LANG_REGEX } from "../Const";
 import { InlineCodeModifierKeys } from "../Settings";
@@ -44,6 +44,9 @@ export class InlineCodeRenderer extends MarkdownRenderChild {
       // remove class during printing, so it does not gets styled
       this.containerEl.classList.remove('codeblock-customizer-inline-code');
       return;
+    }
+    if (isPrinting) {
+      adoptSettingStyles(this.containerEl.doc);
     }
 
     const text = this.containerEl.textContent ?? "";

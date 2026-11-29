@@ -11,11 +11,14 @@ const {
 
 const settings = () => structuredClone(DEFAULT_SETTINGS);
 
-// captures the CSS written into the <style> tag; getComputedStyle gives darkValues (the test environment is in dark mode)
+// captures the CSS written into the adopted settings stylesheet; getComputedStyle gives darkValues (the test environment is in dark mode)
+// one capture object for all tests: the plugin keeps one sheet per document, created by the first test
+const styleTag = { textContent: '' };
 function stubDocument(darkValues = {}) {
-  const styleTag = { textContent: '' };
+  styleTag.textContent = '';
   const body = { classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, ownerDocument: { defaultView: { getComputedStyle: () => ({ getPropertyValue: name => darkValues[name] ?? '' }) } } };
-  Object.assign(document, { getElementById: () => styleTag, head: {}, body });
+  const CSSStyleSheet = class { replaceSync(text) { styleTag.textContent = text; } };
+  Object.assign(document, { defaultView: { CSSStyleSheet }, adoptedStyleSheets: [], head: {}, body });
   return styleTag;
 }
 
