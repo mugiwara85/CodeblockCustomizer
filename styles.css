@@ -1725,7 +1725,7 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 }
 
 .codeblock-customizer-print-avoid-break {
-  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .codeblock-customizer-grouped-block-hidden {

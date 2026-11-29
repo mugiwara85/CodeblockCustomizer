@@ -95,3 +95,15 @@ test('code blocks inside a nested admonition are returned, not the nested admoni
   assert.deepEqual(blocks.map(b => [b.firstLine, b.startLine, b.endLine]), [['```js', 2, 4], ['```sql', 7, 9], ['```py', 11, 13]]);
   assert.deepEqual(blocks[1].contentLines, ['```sql', 'SELECT 1;', '```']);
 });
+
+test('a backtick line with backticks in the info string (```f```) is inline code, not a fence (#PDF export mismatch)', () => {
+  // lazy continuation lines of a list item: Obsidian renders them as inline code
+  assert.equal(extractCodeBlocksFromSection(['- sd', '```f```', '- sfd', '- ', '```test```']).length, 0);
+
+  const blocks = extractCodeBlocksFromSection(['- sd', '```f```', '- item', '  ```js', '  a', '  ```']);
+  assert.equal(blocks.length, 1);
+  assert.equal(blocks[0].firstLine, '```js');
+
+  // tilde fences may contain backticks in the info string
+  assert.equal(extractCodeBlocksFromSection(['~~~js `x`', 'a', '~~~']).length, 1);
+});

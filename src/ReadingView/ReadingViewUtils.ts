@@ -1729,6 +1729,10 @@ function extractCodeBlocks(lines: string[], options: ExtractionOptions = {}): Co
       const count = fence.length;
 
       if (!inCodeBlock) {
+        // the info string of a backtick fence can't contain backticks (```f``` is inline code)
+        if (char === '`' && trimmedLine.slice(count).includes('`')) {
+          continue;
+        }
         inCodeBlock = true;
         openingFenceChar = char;
         openingFenceCount = count;

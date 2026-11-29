@@ -409,7 +409,7 @@ When this options is enabled in the settings page, code blocks are collapsed by 
 
 Wrapping code lines was already present in the plugin, but only in reading mode. Now, I also added this feature in editing mode. If you enabled the "Wrap code" button previously, you don't have to do anything else. If not, enable it in the settings page. A new button will be displayed, which when click will wrap/unwrap code lines.
 
-![WrapLines.gif](attachments/WrapLines.gif)
+![WrapLines](attachments/WrapLines.gif)
 
 ## Grouped Code Blocks 
 
@@ -418,7 +418,7 @@ Use the `group` parameter with the same name for each block. Use the optional `t
 
 **Example:**   
 
-![GroupedCodeBlocks.gif](attachments/GroupedCodeBlocks.gif)
+![GroupedCodeBlocks](attachments/GroupedCodeBlocks.gif)
 
 > [!important]
 > Limitations
@@ -515,7 +515,7 @@ The following commands are supported:
 
 **Example:**  
 
-![Prompts.gif](attachments/Prompts.gif)
+![Prompts](attachments/Prompts.gif)
 
 ### Parsing raw CLI output
 
@@ -534,7 +534,7 @@ You can also define an optional title using the `[!<type>|<title>]` syntax.
 
 **Example:**
 
-![Annotations.gif](attachments/Annotations.gif)
+![Annotations](attachments/Annotations.gif)
 
 ## HTML Code Blocks
 
@@ -557,17 +557,19 @@ All the existing parameters can be passed using the `data-cbc` parameter (e.g. `
 > - If you want to use `"` for passing values to the `data-cbc` parameter, then specify the parameters for `data-cbc` in apostrophes `'` e.g.: `data-cbc='hlt:"Hello, World!"'`
 > - The `group` parameter is not supported for HTML code blocks
 
+![HTMLCodeBlocks](attachments/HTMLCodeBlocks.gif)
+
 ## Hide Fence Lines
 
 You can enable the option `Hide Fence Lines` under the `👆 Behavior & Interaction` settings tab. After enabling the opening and closing fence lines will be hidden by default. They will only reappear when the cursor is moved into the code block.
 
-![HideFenceLines.gif](attachments/HideFenceLines.gif)
+![HideFenceLines](attachments/HideFenceLines.gif)
 
 ## Hiding Lines
 
 Using the `hide` parameter it is possible to hide lines and/or ranges. The specified lines will be hidden and a separator will be inserted so you can unhide the lines. If a hidden line/range has been unhidden an additional button (eye) will be displayed, so you can re-hide the lines again. To hide lines simply specify the line numbers or ranges e.g. `hide:3,5,7-10`
 
-![Hide.gif](attachments/Hide.gif)
+![Hide](attachments/Hide.gif)
 
 ## Inline Code
 
@@ -720,13 +722,13 @@ You can enable bracket highlighting for matching and also for non-matching brack
 
 Below is a simple example. Notice that that the matching and non-matching bracket are highlighted with different colors:
 
-![BracketHighlight.gif](attachments/BracketHighlight.gif)
+![BracketHighlight](attachments/BracketHighlight.gif)
 
 ## Selection Matching
 
 If you enable selection matching, you can set the background color for the matches to be highlighted with. Simply select a string, or double click on a word, and the same text will be highlighted if found:
 
-![SelectionMatching.gif](attachments/SelectionMatching.gif)
+![SelectionMatching](attachments/SelectionMatching.gif)
 
 >[!note]
 >Selection matching (currently) has a limit of 750 matches. If there are more matches than this, then selection matching will not highlight anything. Should you encounter a case where this number is not enough, contact me, and I'll increase it.
@@ -746,7 +748,7 @@ The plugin also works with Admonitions in editing mode and reading mode as well.
 For Execute Code you can choose if you want the "basic" styling (which is just the background color), or you want the more advanced styling (which includes lines numbers, highlighting lines and text in the output). 
 To highlight lines and text in the Execute Code output you have to append an "o" to the highlight parameters. So `hl` works for normal code, but `hlo` works on execute code output. The same is with `hlt`. `hlt` work for normal code and `hlto` works for Execute code output. This logic also aplies to all of your custom highlight colors as well.  
 
-![ExecuteCode.gif](attachments/ExecuteCode.gif)
+![ExecuteCode](attachments/ExecuteCode.gif)
 
 The plugin supports all languages that Execute Code supports by default. If you use a fork of Execute Code which supports additional languages (or Execute Code added a new language which isn't supported by this plugin yet), and the run button disappears for that language, add it to the `Additional Execute Code languages` setting as a comma-separated list (e.g. `tcl, perl`). Reload the plugin after changing this setting.
 
