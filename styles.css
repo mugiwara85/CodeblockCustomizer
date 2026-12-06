@@ -174,7 +174,6 @@ body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-head
   border-top-left-radius: 0;
 }
 body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customizer-show-langicons] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container.has-icon .codeblock-customizer-header-language-tag:not(#cbc-override) {
-  /* the fold-all header shows the icon before the tag (see above), so the tag doesn't touch the border */
   border-top-left-radius: var(--border-radius);
 }
 body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customizer-show-langicons] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container.has-icon.collapsed .codeblock-customizer-header-language-tag:not(#cbc-override) {
@@ -1182,7 +1181,6 @@ pre.codeblock-customizer-pre button.run-code-button + code.language-output {
 }
 .codeblock-customizer-gutter-highlight.codeblock-customizer-active-line-highlight .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line].cm-active .cbc-line-num:not(#cbc-override), .codeblock-customizer-gutter-highlight.codeblock-customizer-active-line-highlight-codeblock .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line].cm-active .cbc-line-num:not(#cbc-override),
 .codeblock-customizer-gutter-highlight .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line-highlighted] .cbc-line-num:not(#cbc-override) {
-  /* the 1px gutter-colored shadow of unwrapped LP lines would show under a transparent gutter */
   box-shadow: none;
 }
 
@@ -1859,7 +1857,6 @@ body:not(.codeblock-customizer-show-inline-code-icons) div.cm-line span.cm-inlin
   box-shadow: none;
 }
 
-/* themes style every image (e.g. Shimmering Focus border, Things shadow) */
 .codeblock-customizer-inline-code-icon:not(#cbc-override) {
   border: none;
   border-radius: 0;
