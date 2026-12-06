@@ -1,21 +1,7 @@
 /* Highlighting */
-.codeblock-customizer-line-highlighted,
-.codeblock-customizer-highlighted-text {
-  background-color: var(--codeblock-customizer-codeblock-highlight-color) !important;
-}
-
-.codeblock-customizer-active-line-highlight,
-.codeblock-customizer-active-line-highlight-editor {
-  .cm-active {
-    background-color: var(--codeblock-customizer-editor-active-line-color) !important;
-  }
-}
-
-.codeblock-customizer-active-line-highlight,
-.codeblock-customizer-active-line-highlight-codeblock {
-  .markdown-source-view [class*="codeblock-customizer-line"].cm-active {
-    background-color: var(--codeblock-active-line-color, var(--codeblock-customizer-codeblock-active-line-color)) !important;
-  }
+.codeblock-customizer-line-highlighted:not(#cbc-override),
+.codeblock-customizer-highlighted-text:not(#cbc-override) {
+  background-color: var(--codeblock-customizer-codeblock-highlight-color);
 }
 
 /* Bracket highlight */
@@ -30,15 +16,6 @@
       background-color: var(--codeblock-bracket-highlight-background-color-nomatch, var(--codeblock-customizer-codeblock-bracket-highlight-background-color-nomatch));
       color: var(--codeblock-bracket-highlight-color-nomatch, var(--codeblock-customizer-codeblock-bracket-highlight-color-nomatch));
     }
-
-    &.cbc-prism {
-      .codeblock-customizer-bracket-highlight-match,
-      .codeblock-customizer-bracket-highlight-nomatch {
-        [class*="token"] {
-          color: inherit !important;
-        }
-      }
-    }
   }
 
   .codeblock-customizer-bracket-highlight-match,
@@ -52,9 +29,9 @@
     background-color: var(--codeblock-selectionmatch-highlight-color, var(--codeblock-customizer-codeblock-selectionmatch-highlight-color));
   }
 
-  .cm-selectionMatch:not(.codeblock-customizer-line .cm-selectionMatch) {
+  &:not(#cbc-override) .cm-selectionMatch:not(.codeblock-customizer-line .cm-selectionMatch) {
     // dont apply to non-codeblock lines
-    background-color: transparent !important;
+    background-color: transparent;
   }
 
 }

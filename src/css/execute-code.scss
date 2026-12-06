@@ -10,9 +10,9 @@
     }
 
     @media (hover: hover) {
-      &:hover code.language-output {
+      &:hover code.language-output:not(#cbc-override) {
         // remove hover effect
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
       }
     }
   }
@@ -47,15 +47,10 @@
 pre.codeblock-customizer-pre {
   .codeblock-customizer-execute-code-output {
     // border-top: 2px solid var(--header-line-color, var(--codeblock-customizer-header-line-color));
-    padding-top: 0 !important;
 
     hr {
       // hide the hr element
       display: none;
-    }
-
-    .codeblock-customizer-output .codeblock-customizer-line-text {
-      color: var(--text-muted) !important;
     }
 
     // interactive stdin
@@ -70,17 +65,12 @@ pre.codeblock-customizer-pre {
       color: var(--text-normal);
     }
   }
-
-  .codeblock-customizer-output .codeblock-customizer-line-text {
-    color: var(--text-muted) !important;
-  }
 }
 
 .codeblock-customizer-style-execute-code-output pre.codeblock-customizer-pre .codeblock-customizer-execute-code-output .stderr,
 body:not(.codeblock-customizer-style-execute-code-output) pre.codeblock-customizer-pre .codeblock-customizer-execute-code-output,
 pre.codeblock-customizer-pre button.run-code-button+code.language-output {
   display: inline-block;
-  padding-left: var(--line-number-gutter-padding) !important;
   white-space: pre-wrap;
 }
 
@@ -101,18 +91,8 @@ pre.codeblock-customizer-pre button.run-code-button+code.language-output {
 }
 
 /* hide original output */
-.codeblock-customizer-original-output-hidden {
-  display: none !important;
-}
-
-/* hide output when code block is folded */
-pre.codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed,
-pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed {
-  .codeblock-customizer-execute-code-output,
-  .codeblock-customizer-execute-code-clear-button,
-  .codeblock-customizer-execute-code-button {
-    display: none !important;
-  }
+.codeblock-customizer-original-output-hidden:not(#cbc-override) {
+  display: none;
 }
 
 .codeblock-customizer-header-group-container.collapsed,
@@ -128,8 +108,8 @@ pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed {
   display: none;
 }
 
-.codeblock-customizer-edit-button-hidden {
-  display: none !important;
+.codeblock-customizer-edit-button-hidden:not(#cbc-override) {
+  display: none;
 }
 
 /* output separator widget */

@@ -12,8 +12,8 @@
   display: none;
 }
 
-.codeblock-customizer-gutter-sized {
-  box-sizing: content-box !important;
+.codeblock-customizer-gutter-sized:not(#cbc-override) {
+  box-sizing: content-box;
 }
 
 .markdown-rendered .codeblock-customizer-pre>code {
@@ -90,8 +90,10 @@
 
 .codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-specific-nr {
   --gutter-width: var(--line-number-gutter-width);
+}
 
-  padding-left: calc(var(--gutter-padding, var(--gutter-width)) + var(--line-number-gutter-padding)) !important;
+.codeblock-customizer .markdown-source-view .HyperMD-codeblock.has-linenr-specific-nr:not(#cbc-override) {
+  padding-left: calc(var(--gutter-padding, var(--gutter-width)) + var(--line-number-gutter-padding));
 }
 
 .markdown-rendered .codeblock-customizer-line-number,
@@ -159,14 +161,17 @@
 /* line number jumps */
 .codeblock-customizer-line-with-jump {
   position: relative;
-  padding-bottom: 1.5em !important;
 }
 
-.markdown-rendered .codeblock-customizer-line-with-jump {
-  padding-bottom: 0 !important;
+.codeblock-customizer-line-with-jump:not(#cbc-override) {
+  padding-bottom: 1.5em;
+}
+
+.markdown-rendered .codeblock-customizer-line-with-jump:not(#cbc-override) {
+  padding-bottom: 0;
 
   .codeblock-customizer-line-text {
-    padding-bottom: 1.5em !important;
+    padding-bottom: 1.5em;
   }
 }
 
@@ -213,34 +218,42 @@
 }
 
 .codeblock-customizer-linenumberseparator-doubleline .codeblock-customizer-line-separator-content {
-  align-self: center !important;
   background: none;
   mask: none;
 
   @include mixins.separator-doubleline;
 }
 
-.codeblock-customizer-linenumberseparator-zigzag .codeblock-customizer-line-separator-content {
-  align-self: center !important;
+.codeblock-customizer-linenumberseparator-doubleline .codeblock-customizer-line-separator-content:not(#cbc-override) {
+  align-self: center;
+}
 
+.codeblock-customizer-linenumberseparator-zigzag .codeblock-customizer-line-separator-content {
   @include mixins.separator-zigzag;
+}
+
+.codeblock-customizer-linenumberseparator-zigzag .codeblock-customizer-line-separator-content:not(#cbc-override) {
+  align-self: center;
 }
   
 /* hidden lines */
 .has-hidden-lines {
   position: relative;
-  padding-bottom: 1.5em !important;
 }
 
-.markdown-rendered .has-hidden-lines {
-  padding-bottom: 0 !important;
+.has-hidden-lines:not(#cbc-override) {
+  padding-bottom: 1.5em;
+}
+
+.markdown-rendered .has-hidden-lines:not(#cbc-override) {
+  padding-bottom: 0;
 
   &.unhidden-range .codeblock-customizer-line-text {
-    padding-bottom: unset !important;
+    padding-bottom: unset;
   }
 
   .codeblock-customizer-line-text {
-    padding-bottom: 1.5em !important;
+    padding-bottom: 1.5em;
   }
 }
 

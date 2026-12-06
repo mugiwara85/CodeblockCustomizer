@@ -20,19 +20,10 @@ export default defineConfig([
     },
   },
   {
-    // the scanner (obsidianmd/obsidian-workflows) uses an older eslint-plugin-obsidianmd, which runs these two
-    // without the newer version's exceptions (Setting components counted as promises, display() below minAppVersion 1.13)
     files: ["**/*.ts"],
     rules: {
       "@typescript-eslint/no-misused-promises": "warn",
       "@typescript-eslint/no-deprecated": ["warn", { allow: [] }],
-    },
-  },
-  {
-    // the settings tab stays imperative (display() is supported indefinitely), it has its own search instead of Obsidian's settings search
-    files: ["src/SettingsTab/SettingsTab.ts"],
-    rules: {
-      "obsidianmd/settings-tab/prefer-setting-definitions": "off",
     },
   },
 ]);

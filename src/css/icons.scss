@@ -1,15 +1,19 @@
 /* Icons */
 .codeblock-customizer-icon-container {
-  display: flex !important;
   flex-wrap: nowrap;
-  align-items: center !important;
-  justify-content: center !important;
   padding: 0 var(--header-spacing);
 }
 
-.codeblock-customizer-icon {
-  border: none !important;
-  margin: 0 !important;
+.codeblock-customizer-icon-container:not(#cbc-override) {
+  /* stylelint-disable-next-line plugin/use-defensive-css -- flex-wrap is set in the rule above */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.codeblock-customizer-icon:not(#cbc-override) {
+  border: none;
+  margin: 0;
 }
 
 /* display icons as they should */

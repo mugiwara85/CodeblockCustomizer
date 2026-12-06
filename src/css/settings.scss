@@ -8,9 +8,9 @@
   display: none;
 }
 
-.codeblock-customizer-setting-hidden,
-.cbc-search-hidden {
-  display: none !important;
+.codeblock-customizer-setting-hidden:not(#cbc-override),
+.cbc-search-hidden:not(#cbc-override) {
+  display: none;
 }
 
 .codeblock-customizer-setting-warning {
@@ -243,7 +243,7 @@
   display: none;
   margin-top: 32px;
   margin-bottom: 32px;
-  color: cadetblue;
+  color: #5f9ea0;
   font-size: 25px;
   font-weight: bold;
   text-align: center;
@@ -275,11 +275,11 @@
   margin-bottom: 0;
 }
 
-.cbc-settings-firstrow-search .setting-item-control,
-.cbc-settings-firstrow-search .search-input-container,
-.cbc-settings-firstrow-search input {
-  width: 100% !important;
-  max-width: 100% !important;
+.cbc-settings-firstrow-search .setting-item-control:not(#cbc-override),
+.cbc-settings-firstrow-search .search-input-container:not(#cbc-override),
+.cbc-settings-firstrow-search input:not(#cbc-override) {
+  width: 100%;
+  max-width: 100%;
 }
 
 .cb-settings-section h3 {

@@ -5,12 +5,12 @@
       border-top-left-radius: 0;
     }
 
-    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-first {
-      border-top-left-radius: 0 !important;
+    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-first:not(#cbc-override) {
+      border-top-left-radius: 0;
     }
 
-    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-last {
-      border-bottom-left-radius: 0 !important;
+    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-last:not(#cbc-override) {
+      border-bottom-left-radius: 0;
     }
 
     .markdown-source-view .HyperMD-codeblock[class*="codeblock-customizer-line"][class*="codeblock-customizer-language-"].hasLangBorderColor,
@@ -27,12 +27,12 @@
       border-top-right-radius: 0;
     }
 
-    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-first {
-      border-top-right-radius: 0 !important;
+    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-first:not(#cbc-override) {
+      border-top-right-radius: 0;
     }
 
-    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-last {
-      border-bottom-right-radius: 0 !important;
+    .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-last:not(#cbc-override) {
+      border-bottom-right-radius: 0;
     }
 
     .markdown-source-view .HyperMD-codeblock[class*="codeblock-customizer-line"][class*="codeblock-customizer-language-"].hasLangBorderColor,
@@ -45,15 +45,7 @@
   }
 }
 
-.markdown-rendered pre.codeblock-customizer-pre.displayedInGroup {
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
-}
-
 /* Pre element styling */
-.codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed code {
-  display: none !important;
-}
 
 .markdown-rendered pre.codeblock-customizer-pre {
   // originalVal: 16px, disable it, so the lines are fully highlighted
@@ -72,7 +64,6 @@
     display: grid;
     padding: var(--code-padding) 0 var(--code-padding) 0;
     border-radius: 0;
-    background: none !important;
     overflow-y: hidden;
   }
 }
@@ -92,15 +83,10 @@
 /* expand - editing mode */
 .is-readable-line-width .cm-editor.codeblock-customizer-has-expand {
   // Blue Topaz targets .cm-contentContainer instead of .cm-sizer so it is also needed
-  .cm-sizer,
-  .cm-contentContainer,
-  .cm-content {
-    max-width: unset !important;
-  }
-
-  .cm-content > *:not(.codeblock-customizer-expand) {
-    max-width: var(--file-line-width) !important;
-    margin-inline: auto !important;
+  .cm-sizer:not(#cbc-override),
+  .cm-contentContainer:not(#cbc-override),
+  .cm-content:not(#cbc-override) {
+    max-width: unset;
   }
 
   // some themes (e.g. Minimal) size lines via these vars(--line-width, --max-width, --content-margin) and margin-inline: var(--content-margin) !important
@@ -160,15 +146,18 @@
       margin-inline: 0;
     }
 
+    &.codeblock-customizer-nowrap:not(#cbc-override) {
+      padding-left: 0;
+      overflow-wrap: normal;
+      white-space: pre;
+    }
+
     &.codeblock-customizer-nowrap {
-      padding-left: 0 !important;
-      overflow-wrap: normal !important;
       overflow-x: auto;
       overscroll-behavior-x: contain;
 
       /* ::-webkit-scrollbar is ignored when scrollbar-color/width is set (Obsidian sets it on body) */
       scrollbar-width: none;
-      white-space: pre !important;
       word-wrap: normal;
 
       &.has-prompt-output {
@@ -192,14 +181,18 @@
         }
       }
 
+      .codeblock-customizer-prompt-cmd-output:not(#cbc-override) {
+        position: static;
+        /* stylelint-disable-next-line plugin/use-defensive-css -- flex-wrap is set in the rule below */
+        display: flex;
+        width: auto;
+        min-width: max(100%, var(--cbc-min-scroll-width, 0px));
+        float: left;
+      }
+
       .codeblock-customizer-prompt-cmd-output {
-        position: static !important;
-        display: flex !important;
         overflow: visible;
-        width: auto !important;
-        min-width: max(100%, var(--cbc-min-scroll-width, 0px)) !important;
         flex-wrap: nowrap;
-        float: left !important;
 
         &::before {
           position: sticky;
@@ -270,12 +263,9 @@ body .markdown-source-view .codeblock-customizer-header-container:not(.has-icon)
 }
 
 .codeblock-customizer-header-collapse-command .markdown-source-view .codeblock-customizer-header-container+.HyperMD-codeblock-begin {
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
-
-  .codeblock-customizer-line-number,
-  .codeblock-customizer-line-number-specific {
-    border-top-left-radius: 0 !important;
+  .codeblock-customizer-line-number:not(#cbc-override),
+  .codeblock-customizer-line-number-specific:not(#cbc-override) {
+    border-top-left-radius: 0;
   }
 }
 
@@ -286,21 +276,9 @@ body .codeblock-customizer-header-container:not(.has-icon)+.codeblock-customizer
   border-top-right-radius: var(--border-radius);
 }
 
-.codeblock-customizer-header-collapse-command .codeblock-customizer-header-container+.codeblock-customizer-pre {
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
-}
-
-body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pre)>.codeblock-customizer-header-container-specific+[class*="codeblock-customizer-line"].HyperMD-codeblock-begin {
-  border-top: none !important;
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
-}
-
 /* code wrapping */
 .markdown-rendered .codeblock-customizer-pre>code {
   overflow-wrap: anywhere;
-  white-space: var(--wrap-code) !important;
 }
 
 /* fence line styling */
@@ -308,7 +286,10 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
   overflow: visible;
   height: 8px;
   min-height: 8px;
-  color: transparent !important;
+}
+
+.codeblock-customizer-fence-collapsed:not(#cbc-override) {
+  color: transparent;
 }
 
 /* .markdown-source-view {
@@ -324,13 +305,6 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 
 .codeblock-customizer pre.codeblock-customizer-pre {
   min-height: unset;
-  padding: 0 !important;
-  border-radius: var(--border-radius) !important;
-}
-
-/* remove the gap between header and code */
-.markdown-rendered .codeblock-customizer-pre.displayedInGroup {
-  margin-top: 0 !important;
 }
 
 /* hide buttons for grouped code blocks, as they are always displayed in the header */
@@ -341,16 +315,6 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 /* hide buttons */
 .markdown-rendered .codeblock-customizer-header-group-container .codeblock-customizer-button-container.hidden {
   display: none;
-}
-
-/* output parameter */
-.markdown-rendered pre.codeblock-customizer-pre.is-output {
-  margin-top: 0 !important;
-}
-
-/* previous codeblock */
-.codeblock-customizer-pre-parent.is-before-output>pre {
-  margin-bottom: 0 !important;
 }
 
 /* hidden lines */
@@ -374,15 +338,11 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
 // line numbers disabled
 .codeblock-customizer:not(.codeblock-customizer-show-line-numbers) {
   .markdown-source-view [class*="codeblock-customizer-line"].codeblock-customizer-nowrap {
-    padding-left: var(--line-number-gutter-padding) !important;
-
     .codeblock-customizer-prompt-cmd-output::before {
       display: none;
     }
 
     &.has-linenr {
-      padding-left: 0 !important;
-
       .codeblock-customizer-prompt-cmd-output::before {
         display: inline-block;
       }
@@ -431,8 +391,8 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
   page-break-inside: avoid;
 }
 
-.codeblock-customizer-grouped-block-hidden {
-  display: none !important;
+.codeblock-customizer-grouped-block-hidden:not(#cbc-override) {
+  display: none;
 }
 
 .codeblock-customizer-snapshot-offscreen {
@@ -440,11 +400,11 @@ body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pr
   top: -9999px;
   left: -9999px;
 
-  .codeblock-customizer-nowrap {
-    overflow-x: hidden !important;
+  .codeblock-customizer-nowrap:not(#cbc-override) {
+    overflow-x: hidden;
   }
 }
 
-.codeblock-customizer-snapshot-restore-tab-padding {
-  padding-right: var(--header-spacing) !important;
+.codeblock-customizer-snapshot-restore-tab-padding:not(#cbc-override) {
+  padding-right: var(--header-spacing);
 }

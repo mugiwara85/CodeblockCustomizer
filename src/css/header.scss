@@ -5,14 +5,14 @@ body {
   &:not(.codeblock-customizer-show-langicons-always, .codeblock-customizer-show-langicons) {
     .codeblock-customizer-header-container-specific,
     .codeblock-customizer-header-group-container {
-      .codeblock-customizer-icon-container {
-        display: none !important;
+      .codeblock-customizer-icon-container:not(#cbc-override) {
+        display: none;
       }
     }
   }
 
-  &:not(.codeblock-customizer-show-langicons-always) .codeblock-customizer-header-container .codeblock-customizer-icon-container {
-    display: none !important;
+  &:not(.codeblock-customizer-show-langicons-always) .codeblock-customizer-header-container .codeblock-customizer-icon-container:not(#cbc-override) {
+    display: none;
   }
 
   &:not(.codeblock-customizer-show-langnames-always, .codeblock-customizer-show-langnames) {
@@ -31,8 +31,13 @@ body {
   &[class*='codeblock-customizer-show-langicons']:not(.codeblock-customizer-show-langnames, .codeblock-customizer-show-langnames-always) {
     .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag,
     .codeblock-customizer-header-container:not(.has-icon) .codeblock-customizer-header-language-tag {
-      display: flex !important;
       flex-wrap: nowrap;
+    }
+
+    .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag:not(#cbc-override),
+    .codeblock-customizer-header-container:not(.has-icon) .codeblock-customizer-header-language-tag:not(#cbc-override) {
+      /* stylelint-disable-next-line plugin/use-defensive-css -- flex-wrap is set in the rule above */
+      display: flex;
     }
 
     .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag+.codeblock-customizer-header-text,
@@ -41,28 +46,37 @@ body {
     }
   }
 
-  &:not(.codeblock-customizer-show-langicons-always, .codeblock-customizer-show-langnames-always) .workspace-leaf-content:not(.codeblock-customizer-header-collapse-command) .codeblock-customizer-header-container {
-    display: none !important;
+  &:not(.codeblock-customizer-show-langicons-always, .codeblock-customizer-show-langnames-always) .workspace-leaf-content:not(.codeblock-customizer-header-collapse-command) .codeblock-customizer-header-container:not(#cbc-override) {
+    display: none;
   }
 
-  &:not(.codeblock-customizer-show-langnames-always) .workspace-leaf-content:not(.codeblock-customizer-header-collapse-command) .codeblock-customizer-header-container:not(.has-icon) {
-    display: none !important;
+  /* stylelint-disable-next-line selector-not-notation -- a separate :not keeps the specificity of .has-icon */
+  &:not(.codeblock-customizer-show-langnames-always) .workspace-leaf-content:not(.codeblock-customizer-header-collapse-command) .codeblock-customizer-header-container:not(.has-icon):not(#cbc-override) {
+    display: none;
   }
 
-  .workspace-leaf-content:not(.codeblock-customizer-header-collapse-command) .codeblock-customizer-header-container:not(.has-icon) {
-    display: none !important;
+  &:not(#cbc-override) .workspace-leaf-content:not(.codeblock-customizer-header-collapse-command) .codeblock-customizer-header-container:not(.has-icon) {
+    display: none;
   }
 
   .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container {
     .codeblock-customizer-header-language-tag {
-      display: flex !important;
       flex-wrap: nowrap;
+    }
+
+    .codeblock-customizer-header-language-tag:not(#cbc-override) {
+      /* stylelint-disable-next-line plugin/use-defensive-css -- flex-wrap is set in the rule above */
+      display: flex;
     }
   }
 
   &[class*='codeblock-customizer-show-langicons'] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container .codeblock-customizer-icon-container {
-    display: flex !important;
     flex-wrap: nowrap;
+  }
+
+  &[class*='codeblock-customizer-show-langicons'] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container .codeblock-customizer-icon-container:not(#cbc-override) {
+    /* stylelint-disable-next-line plugin/use-defensive-css -- flex-wrap is set in the rule above */
+    display: flex;
   }
 
   &[class*='codeblock-customizer-show-langnames'] {
@@ -98,24 +112,31 @@ body {
 
   &.codeblock-customizer-style-codeblock-border-left {
     &:not([class*="codeblock-customizer-show-langicons"]) {
-      .codeblock-customizer-header-container-specific .codeblock-customizer-header-language-tag,
-      .codeblock-customizer-header-group-container.hasLangBorderColor .codeblock-customizer-header-group-tab:first-child,
-      .codeblock-customizer-header-container-specific .codeblock-customizer-header-group-tab {
-        border-bottom-left-radius: 0 !important;
-        border-top-left-radius: 0 !important;
+      .codeblock-customizer-header-container-specific .codeblock-customizer-header-language-tag:not(#cbc-override),
+      .codeblock-customizer-header-group-container.hasLangBorderColor .codeblock-customizer-header-group-tab:first-child:not(#cbc-override),
+      .codeblock-customizer-header-container-specific .codeblock-customizer-header-group-tab:not(#cbc-override) {
+        border-bottom-left-radius: 0;
+        border-top-left-radius: 0;
       }
     }
 
-    &:not(.codeblock-customizer-show-langicons-always) .codeblock-customizer-header-container .codeblock-customizer-header-language-tag {
-      border-bottom-left-radius: 0 !important;
-      border-top-left-radius: 0 !important;
+    &:not(.codeblock-customizer-show-langicons-always) .codeblock-customizer-header-container .codeblock-customizer-header-language-tag:not(#cbc-override) {
+      border-bottom-left-radius: 0;
+      border-top-left-radius: 0;
     }
 
-    .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag {
-      border-bottom-left-radius: 0 !important;
-      border-top-left-radius: 0 !important;
+    .codeblock-customizer-header-container-specific:not(.has-icon) .codeblock-customizer-header-language-tag:not(#cbc-override) {
+      border-bottom-left-radius: 0;
+      border-top-left-radius: 0;
     }
   }
+}
+
+.codeblock-customizer-header-container:not(#cbc-override),
+.codeblock-customizer-header-container-specific:not(#cbc-override),
+.codeblock-customizer-header-group-container:not(#cbc-override) {
+  /* stylelint-disable-next-line plugin/use-defensive-css -- flex-wrap is set in the rule below */
+  display: flex;
 }
 
 .codeblock-customizer {
@@ -123,7 +144,6 @@ body {
   &-header-container-specific,
   &-header-group-container {
     position: relative;
-    display: flex !important;
     overflow: visible;
     height: var(--language-icon-size);
     flex-wrap: nowrap;
@@ -272,7 +292,7 @@ body {
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-red);
-        color: white;
+        color: #fff;
       }
     }
   }

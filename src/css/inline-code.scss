@@ -1,53 +1,62 @@
 /* Inline code editor */
 .codeblock-customizer.codeblock-customizer-style-inline-code .cm-s-obsidian span.cm-inline-code {
-  background-color: var(--codeblock-customizer-inline-code-background-color) !important;
   color: var(--codeblock-customizer-inline-code-text-color);
+}
+
+.codeblock-customizer.codeblock-customizer-style-inline-code .cm-s-obsidian span.cm-inline-code:not(#cbc-override) {
+  background-color: var(--codeblock-customizer-inline-code-background-color);
 }
 
 .cm-s-obsidian {
   span.cm-inline-code {
-    padding: var(--inline-code-padding-vertical) var(--inline-code-padding-horizontal) !important;
-    border-radius: var(--border-radius) !important;
-    margin: 0 !important;
     font-size: var(--code-size);
   }
 
+  span.cm-inline-code:not(#cbc-override) {
+    padding: var(--inline-code-padding-vertical) var(--inline-code-padding-horizontal);
+    border-radius: var(--border-radius);
+    margin: 0;
+  }
+
   // remove margin and padding for code when editing
-  span.cm-formatting-code+span.cm-inline-code:not(.cm-formatting-code) {
-    padding-right: 0 !important;
-    padding-left: 0 !important;
-    border-radius: 0 !important;
-    margin: 0 !important;
+  /* stylelint-disable-next-line selector-not-notation -- a separate :not keeps the specificity of .cm-formatting-code */
+  span.cm-formatting-code+span.cm-inline-code:not(.cm-formatting-code):not(#cbc-override) {
+    padding-right: 0;
+    padding-left: 0;
+    border-radius: 0;
+    margin: 0;
   }
 
   // remove margin and padding for last backtick when editing
-  span.cm-inline-code:not(.cm-formatting-code)+span.cm-formatting-code {
-    padding-right: var(--inline-code-padding-horizontal) !important;
-    padding-left: 0 !important;
-    border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
-    margin-right: 0 !important;
-    margin-left: 0 !important;
+  span.cm-inline-code:not(.cm-formatting-code)+span.cm-formatting-code:not(#cbc-override) {
+    padding-right: var(--inline-code-padding-horizontal);
+    padding-left: 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin-right: 0;
+    margin-left: 0;
   }
 
   // set border radius for inline code, if an icon is displayed
-  span.codeblock-customizer-inline-code-icon-container+span.cm-inline-code:not(.cm-formatting-code),
-  span.codeblock-customizer-inline-code-icon-container+img.cm-widgetBuffer+span.cm-inline-code:not(.cm-formatting-code) {
-    padding-left: 0 !important;
-    border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
-    margin-left: 0 !important;
+  /* stylelint-disable selector-not-notation -- a separate :not keeps the specificity of .cm-formatting-code */
+  span.codeblock-customizer-inline-code-icon-container+span.cm-inline-code:not(.cm-formatting-code):not(#cbc-override),
+  span.codeblock-customizer-inline-code-icon-container+img.cm-widgetBuffer+span.cm-inline-code:not(.cm-formatting-code):not(#cbc-override) {
+    /* stylelint-enable selector-not-notation */
+    padding-left: 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin-left: 0;
   }
 
   // inline HTML <code> elements
-  span.codeblock-customizer-inline-code-icon-container.codeblock-customizer-html-inline-code-icon {
-    padding-right: 0 !important;
-    border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
-    margin-right: 0 !important;
+  span.codeblock-customizer-inline-code-icon-container.codeblock-customizer-html-inline-code-icon:not(#cbc-override) {
+    padding-right: 0;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    margin-right: 0;
   }
 
-  span.cm-inline-code.codeblock-customizer-html-inline-code-after-icon {
-    padding-left: 0 !important;
-    border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
-    margin-left: 0 !important;
+  span.cm-inline-code.codeblock-customizer-html-inline-code-after-icon:not(#cbc-override) {
+    padding-left: 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin-left: 0;
   }
 }
 
@@ -57,19 +66,18 @@
 }
 
 /* remove margin and padding for first backtick when editing */
-body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container,
-.cm-s-obsidian span.cm-formatting-code {
-  padding-right: 0 !important;
-  padding-left: var(--inline-code-padding-horizontal) !important;
-  border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
-  margin-right: 0 !important;
-  margin-left: 0 !important;
+body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container:not(#cbc-override),
+.cm-s-obsidian span.cm-formatting-code:not(#cbc-override) {
+  padding-right: 0;
+  padding-left: var(--inline-code-padding-horizontal);
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+  margin-right: 0;
+  margin-left: 0;
 }
 
 /* inline code icon container */
-body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container,
-.codeblock-customizer.codeblock-customizer-show-inline-code-icons :is(.markdown-rendered, .markdown-source-view) code.codeblock-customizer-inline-code.has-inline-icon {
-  padding-left: 0 !important;
+body.codeblock-customizer-show-inline-code-icons .cm-s-obsidian span.codeblock-customizer-inline-code-icon-container:not(#cbc-override) {
+  padding-left: 0;
 }
 
 body:not(.codeblock-customizer-show-inline-code-icons) {
@@ -78,31 +86,27 @@ body:not(.codeblock-customizer-show-inline-code-icons) {
     display: none;
   }
 
-  div.cm-line span.codeblock-customizer-inline-code-icon-container.cm-inline-code+span.cm-inline-code,
-  div.cm-line span.codeblock-customizer-inline-code-icon-container.cm-inline-code+img.cm-widgetBuffer+span.cm-inline-code,
-  div.cm-line span.cm-inline-code.codeblock-customizer-html-inline-code-after-icon {
-    padding-left: var(--inline-code-padding-horizontal) !important;
-    border-radius: var(--border-radius) var(--border-radius) var(--border-radius) var(--border-radius) !important;
+  div.cm-line span.codeblock-customizer-inline-code-icon-container.cm-inline-code+span.cm-inline-code:not(#cbc-override),
+  div.cm-line span.codeblock-customizer-inline-code-icon-container.cm-inline-code+img.cm-widgetBuffer+span.cm-inline-code:not(#cbc-override),
+  div.cm-line span.cm-inline-code.codeblock-customizer-html-inline-code-after-icon:not(#cbc-override) {
+    padding-left: var(--inline-code-padding-horizontal);
+    border-radius: var(--border-radius) var(--border-radius) var(--border-radius) var(--border-radius);
   }
 }
 
 /* Inline code icon */
 .codeblock-customizer-inline-code-icon-container .codeblock-customizer-inline-code-icon {
-  display: inline-block !important;
   height: calc(var(--code-size) * 1.4);
-  margin-bottom: 2px !important;
   vertical-align: middle;
 }
 
-.cm-s-obsidian div.cm-line.HyperMD-header span.codeblock-customizer-inline-code-icon-container.cm-inline-code {
-  font-size: inherit !important;
+.codeblock-customizer-inline-code-icon-container .codeblock-customizer-inline-code-icon:not(#cbc-override) {
+  display: inline-block;
+  margin-bottom: 2px;
 }
 
 /* Inline code reading view (and inline HTML <code> elements in live preview) */
 .codeblock-customizer :is(.markdown-rendered, .markdown-source-view) :not(pre)>code.codeblock-customizer-inline-code {
-  padding: var(--inline-code-padding-vertical) var(--inline-code-padding-horizontal) !important;
-  border-radius: var(--border-radius) !important;
-  margin: 0 !important;
   font-family: var(--font-monospace);
   font-size: var(--code-size);
 }

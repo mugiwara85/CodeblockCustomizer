@@ -7,18 +7,18 @@ body.codeblock-customizer {
   }
 
   // Shimmering focus
-  pre.codeblock-customizer-pre::before,
-  pre.codeblock-customizer-pre::after {
-    content: none !important;
+  pre.codeblock-customizer-pre:not(#cbc-override)::before,
+  pre.codeblock-customizer-pre:not(#cbc-override)::after {
+    content: none;
   }
 
-  .markdown-source-view .HyperMD-codeblock[class*='codeblock-customizer-line']::before {
-    content: none !important;
+  .markdown-source-view .HyperMD-codeblock[class*='codeblock-customizer-line']:not(#cbc-override)::before {
+    content: none;
   }
 }
 
-.markdown-source-view.mod-cm6 .code-block-flair {
-  display: inline-block !important;
+.markdown-source-view.mod-cm6 .code-block-flair:not(#cbc-override) {
+  display: inline-block;
 }
 
 /* HTML code blocks (<pre><code>) in the editor. Obsidian formats their lines as HTML, not as code */
@@ -30,8 +30,8 @@ body.codeblock-customizer {
 /* HTML code blocks rendered by Obsidian in live preview */
 .markdown-source-view.mod-cm6 .cm-embed-block.codeblock-customizer-html-embed {
   /* stylelint-disable-next-line plugin/use-defensive-css -- cancels Obsidian's hover shadow wherever Obsidian applies it. This way it isn't limited to @media (hover: hover) */
-  &:hover {
-    box-shadow: none !important;
+  &:hover:not(#cbc-override) {
+    box-shadow: none;
   }
 
   .edit-block-button {
@@ -67,8 +67,11 @@ body.codeblock-customizer {
 
 /* indent in edit mode */
 .markdown-source-view:not(.is-readable-line-width) .indented-line {
-  left: calc(var(--list-indent) * var(--level) + var(--diff, 0px)) !important;
   width: calc(100% - var(--list-indent) * var(--level));
+}
+
+.markdown-source-view:not(.is-readable-line-width) .indented-line:not(#cbc-override) {
+  left: calc(var(--list-indent) * var(--level) + var(--diff, 0px));
 }
 
 /* Themes */

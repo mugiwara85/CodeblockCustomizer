@@ -30,8 +30,8 @@
     }
   }
 
-  .codeblock-customizer-line-hidden {
-    display: none !important;
+  .codeblock-customizer-line-hidden:not(#cbc-override) {
+    display: none;
   }
 
   .codeblock-customizer-lines-below-collapsed .codeblock-customizer-collapse-icon {
@@ -49,11 +49,11 @@
 
 /* hide code line collapse indicator, buttons, and collapse icon when printing */
 .print {
-  .codeblock-customizer-collapse-indicator,
-  .codeblock-customizer-button-container,
-  .codeblock-customizer-header-collapse,
-  .codeblock-customizer-uncollapse-code {
-    display: none !important;
+  .codeblock-customizer-collapse-indicator:not(#cbc-override),
+  .codeblock-customizer-button-container:not(#cbc-override),
+  .codeblock-customizer-header-collapse:not(#cbc-override),
+  .codeblock-customizer-uncollapse-code:not(#cbc-override) {
+    display: none;
   }
 }
 
@@ -213,8 +213,8 @@
       }
     }
 
-    .codeblock-customizer-fade-out-line-hide {
-      display: none !important;
+    .codeblock-customizer-fade-out-line-hide:not(#cbc-override) {
+      display: none;
     }
 
     &>code {
@@ -267,12 +267,17 @@
       .codeblock-customizer-line-number-specific,
       .cbc-line-num {
         background: linear-gradient(to bottom, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 100%, var(--background-primary)) 0%, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 75%, var(--background-primary)) 100%);
-        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 75%, var(--background-primary)) !important;
       }
 
-      .codeblock-customizer-prompt-cmd-output::before {
-        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 75%, var(--background-primary)) !important;
-        box-shadow: none !important;
+      .codeblock-customizer-line-number:not(#cbc-override),
+      .codeblock-customizer-line-number-specific:not(#cbc-override),
+      .cbc-line-num:not(#cbc-override) {
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 75%, var(--background-primary));
+      }
+
+      .codeblock-customizer-prompt-cmd-output:not(#cbc-override)::before {
+        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 75%, var(--background-primary));
+        box-shadow: none;
       }
 
       .codeblock-customizer-line-separator,
@@ -311,12 +316,17 @@
       .codeblock-customizer-line-number-specific,
       .cbc-line-num {
         background: linear-gradient(to bottom, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 75%, var(--background-primary)) 0%, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 50%, var(--background-primary)) 100%);
-        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 50%, var(--background-primary)) !important;
       }
 
-      .codeblock-customizer-prompt-cmd-output::before {
-        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 50%, var(--background-primary)) !important;
-        box-shadow: none !important;
+      .codeblock-customizer-line-number:not(#cbc-override),
+      .codeblock-customizer-line-number-specific:not(#cbc-override),
+      .cbc-line-num:not(#cbc-override) {
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 50%, var(--background-primary));
+      }
+
+      .codeblock-customizer-prompt-cmd-output:not(#cbc-override)::before {
+        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 50%, var(--background-primary));
+        box-shadow: none;
       }
 
       .codeblock-customizer-line-separator,
@@ -355,12 +365,17 @@
       .codeblock-customizer-line-number-specific,
       .cbc-line-num {
         background: linear-gradient(to bottom, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 50%, var(--background-primary)) 0%, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 25%, var(--background-primary)) 100%);
-        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 25%, var(--background-primary)) !important;
       }
 
-      .codeblock-customizer-prompt-cmd-output::before {
-        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 25%, var(--background-primary)) !important;
-        box-shadow: none !important;
+      .codeblock-customizer-line-number:not(#cbc-override),
+      .codeblock-customizer-line-number-specific:not(#cbc-override),
+      .cbc-line-num:not(#cbc-override) {
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 25%, var(--background-primary));
+      }
+
+      .codeblock-customizer-prompt-cmd-output:not(#cbc-override)::before {
+        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 25%, var(--background-primary));
+        box-shadow: none;
       }
 
       .codeblock-customizer-line-separator,
@@ -400,12 +415,17 @@
       .cbc-line-num {
         z-index: 0;
         background: linear-gradient(to bottom, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 25%, var(--background-primary)) 0%, color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 0%, var(--background-primary)) 100%);
-        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 0%, var(--background-primary)) !important;
       }
 
-      .codeblock-customizer-prompt-cmd-output::before {
-        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 0%, var(--background-primary)) !important;
-        box-shadow: none !important;
+      .codeblock-customizer-line-number:not(#cbc-override),
+      .codeblock-customizer-line-number-specific:not(#cbc-override),
+      .cbc-line-num:not(#cbc-override) {
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 0%, var(--background-primary));
+      }
+
+      .codeblock-customizer-prompt-cmd-output:not(#cbc-override)::before {
+        background: color-mix(in srgb, var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color)) 0%, var(--background-primary));
+        box-shadow: none;
       }
 
       .codeblock-customizer-line-separator,
@@ -449,7 +469,7 @@
 @media (hover: hover) {
   .codeblock-customizer-uncollapse-code:hover {
     background-color: var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color));
-    color: cyan;
+    color: #0ff;
   }
 }
 

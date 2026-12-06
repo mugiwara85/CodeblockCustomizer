@@ -701,6 +701,118 @@ const stylesDict: StylesDict = {
   "frontmatter.colors.unclassed": 'frontmatter-unclassed-color',
 }// stylesDict
 
+// static rules that must beat a theme's !important
+const IMPORTANT_RULES = `
+  pre.codeblock-customizer-pre .codeblock-customizer-execute-code-output {
+    padding-top: 0 !important;
+  }
+  pre.codeblock-customizer-pre .codeblock-customizer-execute-code-output .codeblock-customizer-output .codeblock-customizer-line-text {
+    color: var(--text-muted) !important;
+  }
+  pre.codeblock-customizer-pre .codeblock-customizer-output .codeblock-customizer-line-text {
+    color: var(--text-muted) !important;
+  }
+  .codeblock-customizer-style-execute-code-output pre.codeblock-customizer-pre .codeblock-customizer-execute-code-output .stderr,
+  body:not(.codeblock-customizer-style-execute-code-output) pre.codeblock-customizer-pre .codeblock-customizer-execute-code-output,
+  pre.codeblock-customizer-pre button.run-code-button + code.language-output {
+    padding-left: var(--line-number-gutter-padding) !important;
+  }
+  pre.codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed .codeblock-customizer-execute-code-output,
+  pre.codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed .codeblock-customizer-execute-code-clear-button,
+  pre.codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed .codeblock-customizer-execute-code-button,
+  pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-execute-code-output,
+  pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-execute-code-clear-button,
+  pre.codeblock-customizer-pre.codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-execute-code-button {
+    display: none !important;
+  }
+  .markdown-rendered pre.codeblock-customizer-pre.displayedInGroup {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+  .codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed code {
+    display: none !important;
+  }
+  .markdown-rendered pre.codeblock-customizer-pre code {
+    background: none !important;
+  }
+  .is-readable-line-width .cm-editor.codeblock-customizer-has-expand .cm-content > *:not(.codeblock-customizer-expand) {
+    max-width: var(--file-line-width) !important;
+    margin-inline: auto !important;
+  }
+  .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container + .codeblock-customizer-pre {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+  body.codeblock-customizer .markdown-source-view :not(pre.codeblock-customizer-pre) > .codeblock-customizer-header-container-specific + [class*="codeblock-customizer-line"].HyperMD-codeblock-begin,
+  .codeblock-customizer-header-collapse-command .markdown-source-view .codeblock-customizer-header-container + .HyperMD-codeblock-begin:not(#cbc-override) {
+    border-top: none !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+  .markdown-rendered .codeblock-customizer-pre > code {
+    white-space: var(--wrap-code) !important;
+  }
+  .codeblock-customizer pre.codeblock-customizer-pre {
+    padding: 0 !important;
+    border-radius: var(--border-radius) !important;
+  }
+  .markdown-rendered .codeblock-customizer-pre.displayedInGroup {
+    margin-top: 0 !important;
+  }
+  .markdown-rendered pre.codeblock-customizer-pre.is-output {
+    margin-top: 0 !important;
+  }
+  .codeblock-customizer-pre-parent.is-before-output > pre {
+    margin-bottom: 0 !important;
+  }
+  .codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*="codeblock-customizer-line"].codeblock-customizer-nowrap {
+    padding-left: var(--line-number-gutter-padding) !important;
+  }
+  .codeblock-customizer:not(.codeblock-customizer-show-line-numbers) .markdown-source-view [class*="codeblock-customizer-line"].codeblock-customizer-nowrap.has-linenr {
+    padding-left: 0 !important;
+  }
+  .codeblock-customizer.codeblock-customizer-show-inline-code-icons :is(.markdown-rendered, .markdown-source-view) code.codeblock-customizer-inline-code.has-inline-icon {
+    padding-left: 0 !important;
+  }
+  .cm-s-obsidian div.cm-line.HyperMD-header span.codeblock-customizer-inline-code-icon-container.cm-inline-code {
+    font-size: inherit !important;
+  }
+  .codeblock-customizer :is(.markdown-rendered, .markdown-source-view) :not(pre) > code.codeblock-customizer-inline-code {
+    padding: var(--inline-code-padding-vertical) var(--inline-code-padding-horizontal) !important;
+    border-radius: var(--border-radius) !important;
+    margin: 0 !important;
+  }
+  .markdown-reading-view pre:not([class^="language-"]) {
+    padding: unset !important;
+    overflow-x: auto !important;
+  }
+  .markdown-embed .markdown-preview-view .markdown-preview-section.has-folded-codeblock {
+    min-height: unset !important;
+  }
+  .codeblock-customizer-active-line-highlight .cm-active,
+  .codeblock-customizer-active-line-highlight-editor .cm-active {
+    background-color: var(--codeblock-customizer-editor-active-line-color) !important;
+  }
+  .codeblock-customizer-active-line-highlight .markdown-source-view [class*="codeblock-customizer-line"].cm-active:not(#cbc-override),
+  .codeblock-customizer-active-line-highlight-codeblock .markdown-source-view [class*="codeblock-customizer-line"].cm-active:not(#cbc-override) {
+    background-color: var(--codeblock-active-line-color, var(--codeblock-customizer-codeblock-active-line-color)) !important;
+  }
+  .markdown-source-view [class*="codeblock-customizer-line"].cbc-prism .codeblock-customizer-bracket-highlight-match [class*="token"],
+  .markdown-source-view [class*="codeblock-customizer-line"].cbc-prism .codeblock-customizer-bracket-highlight-nomatch [class*="token"] {
+    color: inherit !important;
+  }
+  body.codeblock-customizer-disable-editor-syntax-highlight .markdown-source-view .cm-line [class*="cm-"],
+  body.codeblock-customizer-disable-editor-syntax-highlight .markdown-source-view .cm-line span.token {
+    color: inherit !important;
+  }
+  .markdown-source-view .cbc-prism [class*="cm-"] {
+    color: inherit !important;
+  }
+  .markdown-source-view .cbc-prism-inline [class*="cm-"] {
+    color: inherit !important;
+  }
+`;
+
 export function updateSettingStyles(settings: CodeblockCustomizerSettings, app: App) {
   const currentMode = getCurrentMode();
   const forceCurrentColorUse = settings.pluginSettings.printing.forceCurrentColorUse;
@@ -1010,7 +1122,7 @@ export function updateSettingStyles(settings: CodeblockCustomizerSettings, app: 
     }
   }
 
-  const cssText = (formatStyles(modeColors, settings.pluginSettings) + buildModeStyling('light') + buildModeStyling('dark') + groupedHeaderStyles + textSettingsStyles + minimalSpecificStyling + promptColorStyles + annotationStyling + syntaxThemeStyles + inlineCodeExtraRules + pdfCodeColors).trim().replace(/[\r\n\s]+/g, ' ');
+  const cssText = (IMPORTANT_RULES + formatStyles(modeColors, settings.pluginSettings) + buildModeStyling('light') + buildModeStyling('dark') + groupedHeaderStyles + textSettingsStyles + minimalSpecificStyling + promptColorStyles + annotationStyling + syntaxThemeStyles + inlineCodeExtraRules + pdfCodeColors).trim().replace(/[\r\n\s]+/g, ' ');
 
   settingCssText = cssText;
   for (const doc of getTargetDocuments(app)) {

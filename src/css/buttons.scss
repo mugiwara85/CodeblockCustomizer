@@ -101,7 +101,7 @@
       @media (hover: hover) {
         &:hover {
           background-color: var(--color-red);
-          color: white;
+          color: #fff;
         }
       }
     }
@@ -463,8 +463,8 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
 }
 
 /* completely disable original copy code button in edit mode */
-.markdown-source-view.mod-cm6 .codeblock-customizer-line .code-block-flair {
-  display: none !important;
+.markdown-source-view.mod-cm6 .codeblock-customizer-line .code-block-flair:not(#cbc-override) {
+  display: none;
 }
 
 /* copy code button styling (reading view) */
@@ -491,7 +491,7 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
 }
 
 /* Copy code button adjustment */
-.codeblock-customizer-header-container-specific~.codeblock-customizer-copy-code-button,
-.codeblock-customizer-header-group-container~.codeblock-customizer-copy-code-button {
-  margin-top: calc(var(--language-icon-size) + 6px) !important;
+.codeblock-customizer-header-container-specific~.codeblock-customizer-copy-code-button:not(#cbc-override),
+.codeblock-customizer-header-group-container~.codeblock-customizer-copy-code-button:not(#cbc-override) {
+  margin-top: calc(var(--language-icon-size) + 6px);
 }
