@@ -485,11 +485,6 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
   }
 }
 
-/* completely disable original copy code button in reading mode */
-.markdown-rendered .codeblock-customizer-pre .copy-code-button {
-  display: none;
-}
-
 /* Copy code button adjustment */
 .codeblock-customizer-header-container-specific~.codeblock-customizer-copy-code-button:not(#cbc-override),
 .codeblock-customizer-header-group-container~.codeblock-customizer-copy-code-button:not(#cbc-override) {

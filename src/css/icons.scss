@@ -13,7 +13,15 @@
 
 .codeblock-customizer-icon:not(#cbc-override) {
   border: none;
+  border-radius: 0;
   margin: 0;
+  box-shadow: none;
+}
+
+.codeblock-customizer-inline-code-icon:not(#cbc-override) {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* display icons as they should */

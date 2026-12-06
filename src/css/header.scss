@@ -129,6 +129,16 @@ body {
       border-bottom-left-radius: 0;
       border-top-left-radius: 0;
     }
+
+    &[class*='codeblock-customizer-show-langicons'] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container.has-icon {
+      .codeblock-customizer-header-language-tag:not(#cbc-override) {
+        border-top-left-radius: var(--border-radius);
+      }
+
+      &.collapsed .codeblock-customizer-header-language-tag:not(#cbc-override) {
+        border-bottom-left-radius: var(--border-radius);
+      }
+    }
   }
 }
 

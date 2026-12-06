@@ -732,8 +732,22 @@ const IMPORTANT_RULES = `
   .codeblock-customizer-pre.codeblock-customizer-codeblock-collapsed code {
     display: none !important;
   }
+  .codeblock-customizer.codeblock-customizer-style-codeblock-border-left .markdown-source-view .HyperMD-codeblock[class*="codeblock-customizer-line"][class*="codeblock-customizer-language-"].hasLangBorderColor {
+    border-left: 5px solid var(--codeblock-bordercolor) !important;
+  }
+  .codeblock-customizer.codeblock-customizer-style-codeblock-border-right .markdown-source-view .HyperMD-codeblock[class*="codeblock-customizer-line"][class*="codeblock-customizer-language-"].hasLangBorderColor {
+    border-right: 5px solid var(--codeblock-bordercolor) !important;
+  }
   .markdown-rendered pre.codeblock-customizer-pre code {
+    padding: var(--code-padding) 0 var(--code-padding) 0 !important;
     background: none !important;
+  }
+  .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed > code:not(#cbc-override) {
+    padding-bottom: 0 !important;
+  }
+  /* completely disable original copy code button in reading mode */
+  .markdown-rendered .codeblock-customizer-pre .copy-code-button {
+    display: none !important;
   }
   .is-readable-line-width .cm-editor.codeblock-customizer-has-expand .cm-content > *:not(.codeblock-customizer-expand) {
     max-width: var(--file-line-width) !important;
@@ -1028,6 +1042,20 @@ export function updateSettingStyles(settings: CodeblockCustomizerSettings, app: 
     }
     `;
   }
+
+  const gutterColor = 'var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color))';
+  const borderSpecificStyling = theme.toLowerCase() !== "border" ? '' : `
+    body.codeblock-customizer-show-line-numbers:not(.codeblock-customizer-gutter-highlight).codeblock-customizer-active-line-highlight .markdown-source-view .HyperMD-codeblock.has-linenr.cm-active:not(#cbc-override),
+    body.codeblock-customizer-show-line-numbers:not(.codeblock-customizer-gutter-highlight).codeblock-customizer-active-line-highlight-codeblock .markdown-source-view .HyperMD-codeblock.has-linenr.cm-active:not(#cbc-override),
+    body.codeblock-customizer-show-line-numbers:not(.codeblock-customizer-gutter-highlight) .markdown-source-view .HyperMD-codeblock.has-linenr[class*="codeblock-customizer-line-highlighted"]:not(#cbc-override) {
+      border-left-color: ${gutterColor};
+      background-image: linear-gradient(${gutterColor}, ${gutterColor}), var(--code-background);
+      background-origin: padding-box;
+      background-position: -100px 0, 0 0;
+      background-repeat: no-repeat, repeat;
+      background-size: 100px 100%, auto;
+    }
+  `;
   const promptColorStyles = generatePromptColorStyles(settings, currentMode);
 
   const annotationColors = settings.SelectedTheme.colors[currentMode].annotations?.colors || {};
@@ -1122,7 +1150,7 @@ export function updateSettingStyles(settings: CodeblockCustomizerSettings, app: 
     }
   }
 
-  const cssText = (IMPORTANT_RULES + formatStyles(modeColors, settings.pluginSettings) + buildModeStyling('light') + buildModeStyling('dark') + groupedHeaderStyles + textSettingsStyles + minimalSpecificStyling + promptColorStyles + annotationStyling + syntaxThemeStyles + inlineCodeExtraRules + pdfCodeColors).trim().replace(/[\r\n\s]+/g, ' ');
+  const cssText = (IMPORTANT_RULES + formatStyles(modeColors, settings.pluginSettings) + buildModeStyling('light') + buildModeStyling('dark') + groupedHeaderStyles + textSettingsStyles + minimalSpecificStyling + borderSpecificStyling + promptColorStyles + annotationStyling + syntaxThemeStyles + inlineCodeExtraRules + pdfCodeColors).trim().replace(/[\r\n\s]+/g, ' ');
 
   settingCssText = cssText;
   for (const doc of getTargetDocuments(app)) {

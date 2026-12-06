@@ -329,8 +329,8 @@ export function inlineCodeExtension(plugin: CodeBlockCustomizerPlugin, settings:
 
     const prefixLength = fullMatchText.length - code.length;
     const codeStartPos = node.from + prefixLength;
-    const isCursorNextToBacktick = selection.from === node.from - 1 || selection.to === node.to + 1;
     const isCursorInside = selection.from >= node.from && selection.to <= node.to;
+    const isMarkupRevealed = view.state.selection.ranges.some(range => range.from <= node.to + 1 && range.to >= node.from - 1);
 
     // background highlight is always applied, even if enableSyntaxHighlight is enabled or not
     let highlightClassForIcon: string | null = null;
@@ -355,7 +355,7 @@ export function inlineCodeExtension(plugin: CodeBlockCustomizerPlugin, settings:
         return false;
       }
 
-      if (isCursorInside || isCursorNextToBacktick) {
+      if (isMarkupRevealed) {
         decorations.push(Decoration.mark({ class: "codeblock-customizer-inline-code-langauge" }).range(node.from, codeStartPos));
       } else if (langName) {
         const displayLanguage = getDisplayLanguageName(langName);

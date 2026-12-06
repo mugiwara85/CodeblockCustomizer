@@ -173,6 +173,13 @@ body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-head
   border-bottom-left-radius: 0;
   border-top-left-radius: 0;
 }
+body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customizer-show-langicons] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container.has-icon .codeblock-customizer-header-language-tag:not(#cbc-override) {
+  /* the fold-all header shows the icon before the tag (see above), so the tag doesn't touch the border */
+  border-top-left-radius: var(--border-radius);
+}
+body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customizer-show-langicons] .codeblock-customizer-header-collapse-command .codeblock-customizer-header-container.has-icon.collapsed .codeblock-customizer-header-language-tag:not(#cbc-override) {
+  border-bottom-left-radius: var(--border-radius);
+}
 
 .codeblock-customizer-header-container:not(#cbc-override),
 .codeblock-customizer-header-container-specific:not(#cbc-override),
@@ -582,9 +589,6 @@ body.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-head
 }
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line-hide:not(#cbc-override) {
   display: none;
-}
-.codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed > code {
-  padding-bottom: 0;
 }
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-uncollapse-code {
   position: absolute;
@@ -1176,6 +1180,11 @@ pre.codeblock-customizer-pre button.run-code-button + code.language-output {
 .codeblock-customizer-gutter-highlight [class*=codeblock-customizer-line-highlighted] .codeblock-customizer-line-number-specific {
   background-color: rgba(0, 0, 0, 0);
 }
+.codeblock-customizer-gutter-highlight.codeblock-customizer-active-line-highlight .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line].cm-active .cbc-line-num:not(#cbc-override), .codeblock-customizer-gutter-highlight.codeblock-customizer-active-line-highlight-codeblock .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line].cm-active .cbc-line-num:not(#cbc-override),
+.codeblock-customizer-gutter-highlight .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line-highlighted] .cbc-line-num:not(#cbc-override) {
+  /* the 1px gutter-colored shadow of unwrapped LP lines would show under a transparent gutter */
+  box-shadow: none;
+}
 
 .codeblock-customizer.codeblock-customizer-show-line-numbers .markdown-source-view [class*=codeblock-customizer-line].HyperMD-codeblock.has-linenr-default {
   padding-left: calc(var(--line-number-gutter-width) + var(--line-number-gutter-padding));
@@ -1396,7 +1405,6 @@ pre.codeblock-customizer-pre button.run-code-button + code.language-output {
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-left .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-last:not(#cbc-override) {
   border-bottom-left-radius: 0;
 }
-.codeblock-customizer.codeblock-customizer-style-codeblock-border-left .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line][class*=codeblock-customizer-language-].hasLangBorderColor,
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-left .markdown-source-view .codeblock-customizer-header-container[class*=codeblock-customizer-language-].hasLangBorderColor,
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-left .markdown-source-view .codeblock-customizer-header-container-specific[class*=codeblock-customizer-language-].hasLangBorderColor,
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-left .markdown-rendered pre.codeblock-customizer-pre[class*=codeblock-customizer-language-].hasLangBorderColor,
@@ -1412,7 +1420,6 @@ pre.codeblock-customizer-pre button.run-code-button + code.language-output {
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-right .codeblock-customizer-line[style*="--codeblock-bordercolor"] .codeblock-customizer-line-number-last:not(#cbc-override) {
   border-bottom-right-radius: 0;
 }
-.codeblock-customizer.codeblock-customizer-style-codeblock-border-right .markdown-source-view .HyperMD-codeblock[class*=codeblock-customizer-line][class*=codeblock-customizer-language-].hasLangBorderColor,
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-right .markdown-source-view .codeblock-customizer-header-container[class*=codeblock-customizer-language-].hasLangBorderColor,
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-right .markdown-source-view .codeblock-customizer-header-container-specific[class*=codeblock-customizer-language-].hasLangBorderColor,
 .codeblock-customizer.codeblock-customizer-style-codeblock-border-right .markdown-rendered pre.codeblock-customizer-pre[class*=codeblock-customizer-language-].hasLangBorderColor,
@@ -1429,7 +1436,6 @@ pre.codeblock-customizer-pre button.run-code-button + code.language-output {
 }
 .markdown-rendered pre.codeblock-customizer-pre code {
   display: grid;
-  padding: var(--code-padding) 0 var(--code-padding) 0;
   border-radius: 0;
   overflow-y: hidden;
 }
@@ -1848,7 +1854,16 @@ body:not(.codeblock-customizer-show-inline-code-icons) div.cm-line span.cm-inlin
 
 .codeblock-customizer-icon:not(#cbc-override) {
   border: none;
+  border-radius: 0;
   margin: 0;
+  box-shadow: none;
+}
+
+/* themes style every image (e.g. Shimmering Focus border, Things shadow) */
+.codeblock-customizer-inline-code-icon:not(#cbc-override) {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* display icons as they should */
@@ -2440,11 +2455,6 @@ body.codeblock-customizer-collapseIconRight .codeblock-customizer-header-collaps
   .markdown-rendered button.codeblock-customizer-copy-code-button:hover {
     background-color: rgb(var(--mono-rgb-100), 0.075);
   }
-}
-
-/* completely disable original copy code button in reading mode */
-.markdown-rendered .codeblock-customizer-pre .copy-code-button {
-  display: none;
 }
 
 /* Copy code button adjustment */

@@ -13,7 +13,6 @@
       border-bottom-left-radius: 0;
     }
 
-    .markdown-source-view .HyperMD-codeblock[class*="codeblock-customizer-line"][class*="codeblock-customizer-language-"].hasLangBorderColor,
     .markdown-source-view .codeblock-customizer-header-container[class*="codeblock-customizer-language-"].hasLangBorderColor,
     .markdown-source-view .codeblock-customizer-header-container-specific[class*="codeblock-customizer-language-"].hasLangBorderColor,
     .markdown-rendered pre.codeblock-customizer-pre[class*="codeblock-customizer-language-"].hasLangBorderColor,
@@ -35,7 +34,6 @@
       border-bottom-right-radius: 0;
     }
 
-    .markdown-source-view .HyperMD-codeblock[class*="codeblock-customizer-line"][class*="codeblock-customizer-language-"].hasLangBorderColor,
     .markdown-source-view .codeblock-customizer-header-container[class*="codeblock-customizer-language-"].hasLangBorderColor,
     .markdown-source-view .codeblock-customizer-header-container-specific[class*="codeblock-customizer-language-"].hasLangBorderColor,
     .markdown-rendered pre.codeblock-customizer-pre[class*="codeblock-customizer-language-"].hasLangBorderColor,
@@ -62,7 +60,6 @@
 
   code {
     display: grid;
-    padding: var(--code-padding) 0 var(--code-padding) 0;
     border-radius: 0;
     overflow-y: hidden;
   }
