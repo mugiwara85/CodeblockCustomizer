@@ -128,13 +128,7 @@ export default class CodeBlockCustomizerPlugin extends Plugin {
     this.registerEvents(settingsTab);
 
     // process existing open preview views when the plugin loads
-    this.app.workspace.onLayoutReady(() => {
-      this.app.workspace.iterateAllLeaves((leaf: WorkspaceLeaf) => {
-        if (leaf.view instanceof MarkdownView && leaf.view.getMode() === 'preview') {
-          this.registerGroupedRenderChildForView(leaf.view);
-        }
-      });
-    });
+    this.app.workspace.onLayoutReady(() => this.registerMissingGroupedRenderChildren());
 
     console.debug("loading CodeBlock Customizer plugin");
   }// onload
@@ -336,6 +330,14 @@ export default class CodeBlockCustomizerPlugin extends Plugin {
       this.groupedChildrenMap.set(markdownView, renderChild);
     }
   }// registerGroupedRenderChildForView
+
+  private registerMissingGroupedRenderChildren() {
+    this.app.workspace.iterateAllLeaves((leaf: WorkspaceLeaf) => {
+      if (leaf.view instanceof MarkdownView && leaf.view.getMode() === 'preview' && !this.groupedChildrenMap.has(leaf.view)) {
+        this.registerGroupedRenderChildForView(leaf.view);
+      }
+    });
+  }// registerMissingGroupedRenderChildren
 
   async handleFileRename(file: TAbstractFile, oldPath: string) {
     const markdownFiles = this.app.vault.getMarkdownFiles();
@@ -747,6 +749,9 @@ export default class CodeBlockCustomizerPlugin extends Plugin {
           this.registerGroupedRenderChildForView(markdownView);
         }
       }
+
+      // panes which are not active, e.g. after loading a saved workspace layout
+      this.registerMissingGroupedRenderChildren();
     }));
 
     this.registerEvent(this.app.workspace.on('file-open', () => {

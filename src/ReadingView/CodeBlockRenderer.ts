@@ -1,6 +1,6 @@
 import { MarkdownRenderChild, MarkdownPostProcessorContext, MarkdownSectionInformation, MarkdownPreviewRenderer, CachedMetadata, SectionCache } from "obsidian";
 
-import { getLanguageIcon, createContainer, createCodeblockLang, createCodeblockIcon, createFileName, createCodeblockCollapse, getCurrentMode, getBorderColorByLanguage, getLanguageSpecificColorClass, getPropertyFromLanguageSpecificColors, getLanguageConfig, getFileCacheAndContentLines, isPluginLoaded, normalizeIndentation, removeFenceIndentation, isSpecificHeader, determineDefaultFoldState, isFoldDisabled, getVisibleLineCount, loadCustomPrismLanguages, isCustomPrismLanguage, getPrism, setTrustedHtml, adoptSettingStyles } from "../Utils";
+import { getLanguageIcon, createContainer, createCodeblockLang, createCodeblockIcon, createFileName, createCodeblockCollapse, getCurrentMode, getBorderColorByLanguage, getLanguageSpecificColorClass, getPropertyFromLanguageSpecificColors, getLanguageConfig, getFileCacheAndContentLines, isPluginLoaded, normalizeIndentation, removeFenceIndentation, isSpecificHeader, determineDefaultFoldState, getUsableFoldState, isFoldDisabled, getVisibleLineCount, loadCustomPrismLanguages, isCustomPrismLanguage, getPrism, setTrustedHtml, adoptSettingStyles } from "../Utils";
 import CodeBlockCustomizerPlugin from "../main";
 import { CodeblockCustomizerSettings, FoldingScope } from "../Settings";
 import { DEFAULT_COLLAPSE_TEXT, fadeOutLineCount, UNCOLLAPSE_EVENT } from "../Const";
@@ -605,25 +605,27 @@ export class CodeBlockRenderer extends MarkdownRenderChild {
         foldByDefault = false;
         break;
       case FoldCommand.Default:
-      default:
-        if (rememberedState !== undefined) {
-          foldByDefault = rememberedState === FoldingState.FullyFolded || rememberedState === FoldingState.SemiFolded;
-          useSemiFold = rememberedState === FoldingState.SemiFolded;
-        } else {
-          const specificHeader = isSpecificHeader(parameters, this.plugin.settings, false, lineCount, "reading");
-          const foldState = determineDefaultFoldState(parameters, this.plugin.settings, lineCount, specificHeader, "reading");
-          foldByDefault = foldState.foldByDefault;
-          useSemiFold = foldState.useSemiFold;
+      default: {
+        const getFoldState = (isTab: boolean) => {
+          const specificHeader = isSpecificHeader(parameters, this.plugin.settings, isTab, lineCount, "reading");
+          const savedState = getUsableFoldState(rememberedState, specificHeader);
+          if (savedState !== undefined) {
+            return { foldByDefault: savedState !== FoldingState.Unfolded, useSemiFold: savedState === FoldingState.SemiFolded };
+          }
+          return determineDefaultFoldState(parameters, this.plugin.settings, lineCount, specificHeader, "reading");
+        };
 
-          if (!foldByDefault && parameters.group) {
-            const tabFoldState = determineDefaultFoldState(parameters, this.plugin.settings, lineCount, isSpecificHeader(parameters, this.plugin.settings, true, lineCount, "reading"), "reading");
-            if (tabFoldState.foldByDefault) {
-              const canSemiFold = getVisibleLineCount(parameters, lineCount) >= settings.semiFold.visibleLines + fadeOutLineCount;
-              preElement.dataset.foldAsTab = tabFoldState.useSemiFold && canSemiFold ? 'semi' : 'full';
-            }
+        ({ foldByDefault, useSemiFold } = getFoldState(false));
+
+        if (!foldByDefault && parameters.group) {
+          const tabFoldState = getFoldState(true);
+          if (tabFoldState.foldByDefault) {
+            const canSemiFold = getVisibleLineCount(parameters, lineCount) >= settings.semiFold.visibleLines + fadeOutLineCount;
+            preElement.dataset.foldAsTab = tabFoldState.useSemiFold && canSemiFold ? 'semi' : 'full';
           }
         }
         break;
+      }
     }
 
     if (foldByDefault) {

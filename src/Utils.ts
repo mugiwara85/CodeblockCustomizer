@@ -9,6 +9,7 @@ import { generateSyntaxThemeStyles } from "./SyntaxThemeUtils";
 import { CodeblockCustomizerSettings, ColorTheme, Colors, HighlightStyle, LineNumberSeparatorStyle, PluginSettings, SemiFoldEffect, CollapseIconStyle } from "./Settings";
 import CodeBlockCustomizerPlugin from "./main";
 import { CBCParameters } from "./Parsing";
+import { FoldingState } from "./EditorView/EditorEffects";
 
 import { toBlob } from 'html-to-image';
 
@@ -188,7 +189,7 @@ export function determineDefaultFoldState(parameters: CBCParameters, settings: C
   const visibleContentLineCount = getVisibleLineCount(parameters, contentLineCount);
 
   const canSemiFold = enableSemiFold && visibleContentLineCount >= visibleLines + fadeOutLineCount;
-  const autoFold = isSpecificHeader && enableSemiFold && autoFoldLongCodeblocks && visibleContentLineCount >= longCodeBlockLines;
+  const autoFold = isSpecificHeader && !parameters.unfold && enableSemiFold && autoFoldLongCodeblocks && visibleContentLineCount >= longCodeBlockLines;
 
   let doInverseFold = false;
   if (inverseFold && !parameters.unfold) {
@@ -205,6 +206,11 @@ export function determineDefaultFoldState(parameters: CBCParameters, settings: C
 
   return { foldByDefault: foldByDefault, useSemiFold: enableSemiFold };
 }// determineDefaultFoldState
+
+// ignore folds where a block doesn't display a header anymore ==> it couldn't be unfolded
+export function getUsableFoldState(savedState: FoldingState | undefined, isSpecificHeader: boolean): FoldingState | undefined {
+  return isSpecificHeader || savedState === FoldingState.Unfolded ? savedState : undefined;
+}// getUsableFoldState
 
 export function isFoldDisabled(parameters: CBCParameters, settings: CodeblockCustomizerSettings): boolean {
   if (!settings.pluginSettings.header.disableFoldUnlessSpecified) {

@@ -39,7 +39,7 @@ The plugin lets you customize the code blocks in the following way:
 - **NEW:** Text highlight in inline code
 - and much more...
 
-For a more detailed list of changes, check the [Changelog](./Changelog.txt). 
+For a more detailed list of changes, check the [Changelog](./CHANGELOG.md). 
 
 ## 📋 Table of Contents 
 
@@ -85,7 +85,7 @@ All parameters can be defined using `:` or `=`.
 | Name     | Value                 | Description                                                                                                                                                                                                                                                  |
 | -------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | fold     |                       | Defines that the code block is in folded state when the document is opened.                                                                                                                                                                                  |
-| unfold   |                       | Defined that the code block is in unfolded state when the document is opened and the `Inverse fold behavior` option is enabled, otherwise ignored.                                                                                                           |
+| unfold   |                       | Defined that the code block is in unfolded state when the document is opened and the `Inverse fold behavior` or the `Auto semi-fold long code blocks` option is enabled, otherwise ignored.                                                                                                           |
 | exclude  |                       | Exclude the code block from the plugin.                                                                                                                                                                                                                      |
 | expand   |                       | Expand the code block to full width when the `Readable line length` option is enabled in Obsidian.                                                                                                                                                                                                                      |
 | hl       | Multiple              | **Everything that applies to the `hl` parameter also applies to alternative highlight colors!**<br>Multiple values can be combined with a `,` (e.g: `hl:test,3,5-6,9\|abc,test1,test2,10-15\|test3`)<br>Highlights specified **lines** on different formats: |
@@ -384,6 +384,8 @@ After enabling it, you have to select the count of the visible lines (default is
 Semi-fold works just like the normal fold with the following differences:
 - If your code block doesn't have minimum required lines, then it will fold as until now.
 - If your code block does have the minimum required line (count of visible lines + 4 for fading effect), then it will semi-fold.
+
+If you enable the `Auto semi-fold long code blocks` option, code blocks with at least the specified number of lines are semi-folded when a note is opened. This only applies to code blocks which have a [header](#header), e.g. with `file` or `title`, or if the language/icon is always displayed. If you want some of these code blocks unfolded by default, you can use the `unfold` parameter.
 
 The number of the "fade" lines is constant, and cannot be changed. 
 Example: You set the count of visible lines to 5, and you have a code block with 10 lines. In this case semi-fold will be used. The first 5 lines remain visible, and the next 4 lines will "fade away". 

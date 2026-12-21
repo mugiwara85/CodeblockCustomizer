@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers/load.cjs');
 
-const { getAllParameters, isSpecificHeader, determineDefaultFoldState, getVisibleLineCount, isFoldDisabled, DEFAULT_SETTINGS } = load('src/Parsing.ts', 'src/Utils.ts', 'src/Settings.ts');
+const { getAllParameters, isSpecificHeader, determineDefaultFoldState, getUsableFoldState, getVisibleLineCount, isFoldDisabled, DEFAULT_SETTINGS } = load('src/Parsing.ts', 'src/Utils.ts', 'src/Settings.ts');
 
 function settings({ inverseFold = false, ignoreShort = false, semiFold = false, visibleLines = 5, autoFold = false, longLines = 30, alwaysLang = false, alwaysIcon = false, disableFold = false } = {}) {
   const s = structuredClone(DEFAULT_SETTINGS);
@@ -56,7 +56,17 @@ test('semi-fold flag and auto fold of long code blocks', () => {
   assert.equal(fold('```js', s, 20, true).foldByDefault, true);
   assert.equal(fold('```js', s, 19, true).foldByDefault, false);
   assert.equal(fold('```js', s, 20, false).foldByDefault, false, 'auto fold needs a header');
+  assert.equal(fold('```js unfold', s, 20, true).foldByDefault, false, 'unfold keeps a long block open');
   assert.equal(fold('```js', settings({ autoFold: true, longLines: 20 }), 50, true).foldByDefault, false, 'auto fold needs semi-fold');
+});
+
+test('a saved fold is ignored without a header, a saved unfold is not', () => {
+  for (const saved of ['semi-folded', 'fully-folded']) {
+    assert.equal(getUsableFoldState(saved, true), saved);
+    assert.equal(getUsableFoldState(saved, false), undefined);
+  }
+  assert.equal(getUsableFoldState('unfolded', false), 'unfolded');
+  assert.equal(getUsableFoldState(undefined, true), undefined);
 });
 
 test('header is shown for title, group member, fold, and language with always display settings', () => {

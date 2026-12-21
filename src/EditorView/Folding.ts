@@ -6,7 +6,7 @@ import { EditorView, Decoration, WidgetType, DecorationSet } from "@codemirror/v
 import { CodeblockCustomizerSettings, FoldingScope } from "../Settings";
 import { fadeOutLineCount } from "../Const";
 import CodeBlockCustomizerPlugin from "../main";
-import { createUncollapseCodeButton, isPluginLoaded, isSpecificHeader, determineDefaultFoldState, isSourceMode } from "../Utils";
+import { createUncollapseCodeButton, isPluginLoaded, isSpecificHeader, determineDefaultFoldState, getUsableFoldState, isSourceMode } from "../Utils";
 import { CodeBlockPositions, GroupedCodeBlocks } from "./CodeBlockPositions";
 import { FoldingState, FoldCommand, FoldStateAnnotation, setFoldCommandState, setFoldState, CollapsedDecoration, Collapse, UnCollapse, semiCollapse, semiUnCollapse, semiFade, semiUnFade, CodeBlockFoldEffect, SemiUncollapseEffect } from "./EditorEffects";
 import { compareCodeBlockPositions } from "./CompareUtils";
@@ -134,9 +134,7 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
               const startLine = transaction.state.doc.lineAt(currentBlock.codeBlockStartPos).number;
               const endLine = transaction.state.doc.lineAt(currentBlock.codeBlockEndPos).number;
               const lineCount = endLine - startLine + 1;
-              const grouped = transaction.state.field(getGroupedCodeBlocksField(), false) ?? {};
-              const group = currentBlockParameters.group;
-              const isMemberOfTabbedGroup = !!(group && grouped[group] && grouped[group].some(member => member.codeBlockStartPos === startPos));
+              const isMemberOfTabbedGroup = isInTabbedGroup(transaction.state, currentBlock);
 
               plugin.setFoldState(updatedDocPath, startPos, state, 'editor', currentBlockParameters, lineCount, isMemberOfTabbedGroup);
 
@@ -206,10 +204,9 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
       const codeBlockPositions = state.field(codeBlockPositionsField, false) ?? [];
       const rememberedFolds = state.field(rememberedFoldField, false) ?? {};
       const unfoldedBlocks = state.field(defaultFoldUnfoldedField, false) ?? new Set<number>();
-      const grouped = state.field(getGroupedCodeBlocksField(), false) ?? {};
       const globalFoldCmd = state.field(foldCommandField, false) ?? FoldCommand.Default;
 
-      return calculateFoldDecorations(state, Decoration.none, codeBlockPositions, rememberedFolds, unfoldedBlocks, grouped, globalFoldCmd);
+      return calculateFoldDecorations(state, Decoration.none, codeBlockPositions, rememberedFolds, unfoldedBlocks, globalFoldCmd);
     },
     update(value, tr) {
       if (!settings.pluginSettings.common.enableInSourceMode && isSourceMode(tr.state))
@@ -281,9 +278,8 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
 
         const rememberedFolds = newFoldState ?? {};
         const unfoldedBlocks = tr.state.field(defaultFoldUnfoldedField, false) ?? new Set<number>();
-        const grouped = tr.state.field(getGroupedCodeBlocksField(), false) ?? {};
 
-        value = calculateFoldDecorations(tr.state, value, newCodeBlockPositions, rememberedFolds, unfoldedBlocks, grouped, globalFoldCmd);
+        value = calculateFoldDecorations(tr.state, value, newCodeBlockPositions, rememberedFolds, unfoldedBlocks, globalFoldCmd);
       }
 
       return value;
@@ -293,7 +289,17 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
 
   /* functions */
 
-  function calculateFoldDecorations(state: EditorState, decorations: RangeSet<Decoration>, codeBlockPositions: CodeBlockPositions[], rememberedFolds: Record<number, FoldingState>, unfoldedBlocks: Set<number>, grouped: GroupedCodeBlocks, globalFoldCmd: FoldCommand): RangeSet<Decoration> {
+  function isInTabbedGroup(state: EditorState, pos: CodeBlockPositions): boolean {
+    const members = state.field(getGroupedCodeBlocksField(), false)?.[pos.parameters.group];
+    return !!members?.some(member => member.codeBlockStartPos === pos.codeBlockStartPos);
+  }// isInTabbedGroup
+
+  function hasSpecificHeader(state: EditorState, pos: CodeBlockPositions): boolean {
+    const lineCount = state.doc.lineAt(pos.codeBlockEndPos).number - state.doc.lineAt(pos.codeBlockStartPos).number + 1;
+    return isSpecificHeader(pos.parameters, settings, isInTabbedGroup(state, pos), lineCount, "editor");
+  }// hasSpecificHeader
+
+  function calculateFoldDecorations(state: EditorState, decorations: RangeSet<Decoration>, codeBlockPositions: CodeBlockPositions[], rememberedFolds: Record<number, FoldingState>, unfoldedBlocks: Set<number>, globalFoldCmd: FoldCommand): RangeSet<Decoration> {
     const decorationsToAdd: Range<Decoration>[] = [];
 
     for (const pos of codeBlockPositions) {
@@ -307,10 +313,8 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
         continue;
       }
 
-      const group = pos.parameters.group;
-      const isMemberOfTabbedGroup = !!(group && grouped[group] && grouped[group].some(member => member.codeBlockStartPos === pos.codeBlockStartPos));
       const lineCount = state.doc.lineAt(pos.codeBlockEndPos).number - state.doc.lineAt(pos.codeBlockStartPos).number + 1;
-      const specificHeader = isSpecificHeader(pos.parameters, settings, isMemberOfTabbedGroup, lineCount, "editor");
+      const specificHeader = hasSpecificHeader(state, pos);
       const { foldByDefault } = determineDefaultFoldState(pos.parameters, settings, lineCount, specificHeader, "editor");
       let foldNow = false;
       let useSemiFold = false;
@@ -331,7 +335,7 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
           case FoldCommand.Default:
           default: {
             // apply remembered state or default parameters
-            const rememberedState = rememberedFolds[pos.codeBlockStartPos];
+            const rememberedState = getUsableFoldState(rememberedFolds[pos.codeBlockStartPos], specificHeader);
             if (rememberedState === FoldingState.FullyFolded) {
               foldNow = true; useSemiFold = false;
             } else if (rememberedState === FoldingState.SemiFolded) {
@@ -447,7 +451,10 @@ export function foldingExtension(plugin: CodeBlockCustomizerPlugin, settings: Co
     const storedState = currentFoldedStates[startPos];
 
     if (storedState) {
-      return storedState;
+      const block = state.field(codeBlockPositionsField, false)?.find(b => b.codeBlockStartPos === startPos);
+      if (!block || getUsableFoldState(storedState, hasSpecificHeader(state, block))) {
+        return storedState;
+      }
     }
 
     const decorations = state.field(collapseField, false);

@@ -168,6 +168,10 @@
         box-shadow: 0 1px 0 0 var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color));
       }
 
+      &:not(.codeblock-customizer-fence-collapsed) .cbc-line-num {
+        height: auto;
+      }
+
       &.HyperMD-codeblock-begin {
         overflow: clip visible;
         text-indent: var(--cbc-fence-scroll, 0);

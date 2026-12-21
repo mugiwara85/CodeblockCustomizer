@@ -456,10 +456,10 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   --codeblock-customizer-semifold-opacity-l1: 1;
   --codeblock-customizer-semifold-opacity-l2: 1;
   --codeblock-customizer-semifold-opacity-l3: 1;
-  --codeblock-customizer-semifold-blur-l0: 0px;
-  --codeblock-customizer-semifold-blur-l1: 0px;
-  --codeblock-customizer-semifold-blur-l2: 0px;
-  --codeblock-customizer-semifold-blur-l3: 0px;
+  --codeblock-customizer-semifold-filter-l0: none;
+  --codeblock-customizer-semifold-filter-l1: none;
+  --codeblock-customizer-semifold-filter-l2: none;
+  --codeblock-customizer-semifold-filter-l3: none;
 }
 .codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity {
   --codeblock-customizer-semifold-opacity-l0: 0.5;
@@ -468,10 +468,10 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   --codeblock-customizer-semifold-opacity-l3: 0.05;
 }
 .codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-blur {
-  --codeblock-customizer-semifold-blur-l0: 0.7px;
-  --codeblock-customizer-semifold-blur-l1: 1.2px;
-  --codeblock-customizer-semifold-blur-l2: 1.7px;
-  --codeblock-customizer-semifold-blur-l3: 2.2px;
+  --codeblock-customizer-semifold-filter-l0: blur(0.7px);
+  --codeblock-customizer-semifold-filter-l1: blur(1.2px);
+  --codeblock-customizer-semifold-filter-l2: blur(1.7px);
+  --codeblock-customizer-semifold-filter-l3: blur(2.2px);
 }
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line0 .cm-hmd-codeblock,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line0 > .prompt-part,
@@ -483,7 +483,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line0 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line0 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line0 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l0));
+  filter: var(--codeblock-customizer-semifold-filter-l0);
   opacity: var(--codeblock-customizer-semifold-opacity-l0);
   pointer-events: none;
 }
@@ -511,7 +511,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line1 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line1 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line1 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l1));
+  filter: var(--codeblock-customizer-semifold-filter-l1);
   opacity: var(--codeblock-customizer-semifold-opacity-l1);
   pointer-events: none;
 }
@@ -539,7 +539,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line2 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line2 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line2 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l2));
+  filter: var(--codeblock-customizer-semifold-filter-l2);
   opacity: var(--codeblock-customizer-semifold-opacity-l2);
   pointer-events: none;
 }
@@ -567,7 +567,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line3 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line3 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-rendered .codeblock-customizer-codeblock-semi-collapsed .codeblock-customizer-fade-out-line3 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l3));
+  filter: var(--codeblock-customizer-semifold-filter-l3);
   opacity: var(--codeblock-customizer-semifold-opacity-l3);
   pointer-events: none;
 }
@@ -607,6 +607,62 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   transform: translateX(50%);
   /* margin-top: calc(var(--line-height-normal) * 1em); */
 }
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 .cm-hmd-codeblock {
+  opacity: 1;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0:not(#cbc-override)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: max(100%, var(--cbc-min-scroll-width, 0px) + var(--line-number-gutter-width, 0px) + var(--line-number-gutter-padding, 0px));
+  background: inherit;
+  content: "";
+  opacity: calc(1 - var(--codeblock-customizer-semifold-opacity-l0));
+  pointer-events: none;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1 .cm-hmd-codeblock {
+  opacity: 1;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1:not(#cbc-override)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: max(100%, var(--cbc-min-scroll-width, 0px) + var(--line-number-gutter-width, 0px) + var(--line-number-gutter-padding, 0px));
+  background: inherit;
+  content: "";
+  opacity: calc(1 - var(--codeblock-customizer-semifold-opacity-l1));
+  pointer-events: none;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2 .cm-hmd-codeblock {
+  opacity: 1;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2:not(#cbc-override)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: max(100%, var(--cbc-min-scroll-width, 0px) + var(--line-number-gutter-width, 0px) + var(--line-number-gutter-padding, 0px));
+  background: inherit;
+  content: "";
+  opacity: calc(1 - var(--codeblock-customizer-semifold-opacity-l2));
+  pointer-events: none;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3 .cm-hmd-codeblock {
+  opacity: 1;
+}
+.codeblock-customizer-use-semifold.codeblock-customizer-semifold-effect-opacity:not(.codeblock-customizer-semifold-effect-blur) .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3:not(#cbc-override)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: max(100%, var(--cbc-min-scroll-width, 0px) + var(--line-number-gutter-width, 0px) + var(--line-number-gutter-padding, 0px));
+  background: inherit;
+  content: "";
+  opacity: calc(1 - var(--codeblock-customizer-semifold-opacity-l3));
+  pointer-events: none;
+}
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 .cm-hmd-codeblock,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 > .prompt-part,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 .codeblock-customizer-prompt,
@@ -617,7 +673,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l0));
+  filter: var(--codeblock-customizer-semifold-filter-l0);
   opacity: var(--codeblock-customizer-semifold-opacity-l0);
   pointer-events: none;
 }
@@ -646,7 +702,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   background: transparent;
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line0:not(.cm-hmd-codeblock) > .codeblock-customizer-link {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l0));
+  filter: var(--codeblock-customizer-semifold-filter-l0);
   opacity: var(--codeblock-customizer-semifold-opacity-l0);
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1 .cm-hmd-codeblock,
@@ -659,7 +715,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l1));
+  filter: var(--codeblock-customizer-semifold-filter-l1);
   opacity: var(--codeblock-customizer-semifold-opacity-l1);
   pointer-events: none;
 }
@@ -688,7 +744,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   background: transparent;
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line1:not(.cm-hmd-codeblock) > .codeblock-customizer-link {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l1));
+  filter: var(--codeblock-customizer-semifold-filter-l1);
   opacity: var(--codeblock-customizer-semifold-opacity-l1);
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2 .cm-hmd-codeblock,
@@ -701,7 +757,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l2));
+  filter: var(--codeblock-customizer-semifold-filter-l2);
   opacity: var(--codeblock-customizer-semifold-opacity-l2);
   pointer-events: none;
 }
@@ -730,7 +786,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   background: transparent;
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line2:not(.cm-hmd-codeblock) > .codeblock-customizer-link {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l2));
+  filter: var(--codeblock-customizer-semifold-filter-l2);
   opacity: var(--codeblock-customizer-semifold-opacity-l2);
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3 .cm-hmd-codeblock,
@@ -743,7 +799,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3 .codeblock-customizer-line-separator,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3 .codeblock-customizer-hidden-line-container,
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3 .codeblock-customizer-annotation-icon {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l3));
+  filter: var(--codeblock-customizer-semifold-filter-l3);
   opacity: var(--codeblock-customizer-semifold-opacity-l3);
   pointer-events: none;
 }
@@ -773,7 +829,7 @@ body.codeblock-customizer-style-codeblock-border-left[class*=codeblock-customize
   background: transparent;
 }
 .codeblock-customizer-use-semifold .markdown-source-view .HyperMD-codeblock-bg.codeblock-customizer-fade-out-line3:not(.cm-hmd-codeblock) > .codeblock-customizer-link {
-  filter: blur(var(--codeblock-customizer-semifold-blur-l3));
+  filter: var(--codeblock-customizer-semifold-filter-l3);
   opacity: var(--codeblock-customizer-semifold-opacity-l3);
 }
 .codeblock-customizer-use-semifold.codeblock-customizer-show-uncollapse-code-button .markdown-source-view .codeblock-customizer-uncollapse-code {
@@ -1520,6 +1576,9 @@ pre.codeblock-customizer-pre button.run-code-button + code.language-output {
   left: 0;
   margin-right: var(--line-number-gutter-padding);
   box-shadow: 0 1px 0 0 var(--gutter-background-color, var(--codeblock-customizer-gutter-background-color));
+}
+.codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap:not(.codeblock-customizer-fence-collapsed) .cbc-line-num {
+  height: auto;
 }
 .codeblock-customizer .markdown-source-view [class*=codeblock-customizer-line].codeblock-customizer-nowrap.HyperMD-codeblock-begin {
   overflow: clip visible;

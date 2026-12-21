@@ -235,7 +235,7 @@ export class BehaviorSettings {
     }, 750, true);
     const autoFold = new Setting(foldDetails)
       .setName('Auto semi-fold long code blocks')
-      .setDesc('If enabled, code blocks longer than a specified number of lines will be semi-folded when a note is opened.')
+      .setDesc('If enabled, code blocks longer than a specified number of lines will be semi-folded when a note is opened. Only applies to code blocks which have a header, e.g. with `file` or `title`, or if the language/icon is always displayed.')
       .addToggle(toggle => toggle
         .setValue(this.plugin.settings.pluginSettings.semiFold.autoFoldLongCodeblocks)
         .onChange(async (value) => {
